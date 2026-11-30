@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ebe5fb">
+<title>Beijing Words</title>
+<meta name="description" content="คำและประโยคจีนที่ควรใช้ในปักกิ่งและเทียนจิน พร้อมคำอ่านไทยและช่องค้นหา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+/* One light pastel look by choice, matching /beijing26. Sticky search + chips, grouped cards, tap for big text. */
+:root{
+  color-scheme:light;
+  --bg:#f8f6fb; --surface:#ffffff; --sunk:#f2eff7; --ink:#3d3950; --muted:#736e86; --line:#e9e5f1;
+  --rose:#f9e2e8; --rose-ink:#a2546a; --lav:#ebe5fb; --lav-ink:#6450a0; --mint:#dcf1e5; --mint-ink:#38724f;
+  --butter:#fbf0cc; --butter-ink:#7f6417; --peach:#fde7d8; --sky:#dfecf8; --seal:#df98a2;
+  --f-display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --f-body:"IBM Plex Sans Thai","Noto Sans Thai",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --f-zh:"Noto Serif SC","Songti SC","STSong",serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lav-ink);outline-offset:2px;border-radius:6px}
+.wrap{max-width:940px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.zh{font-family:var(--f-zh);font-weight:500;letter-spacing:.02em}
+
+.hero{background:radial-gradient(70% 90% at 90% 0%,var(--peach),transparent 70%),radial-gradient(60% 90% at 0% 100%,var(--sky),transparent 70%),var(--lav);padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{padding-block:26px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.hero .label{font:500 11px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font:500 clamp(40px,9vw,68px)/.95 var(--f-display);letter-spacing:-.03em;margin:8px 0 0}
+.hero h1 i{color:var(--rose-ink)}
+.hero p{margin:10px 0 0;color:var(--muted);font-size:14px;max-width:52ch}
+.hero .back{display:inline-block;margin-top:12px;font:500 12px var(--f-mono);letter-spacing:.06em;color:var(--rose-ink);text-decoration:none;background:rgba(255,255,255,.6);padding:7px 11px;border-radius:99px}
+.seal{writing-mode:vertical-rl;font:700 26px/1 var(--f-zh);letter-spacing:.14em;color:#fffafa;background:var(--seal);padding:12px 9px;border-radius:9px;transform:rotate(2deg);flex:none}
+
+.bar{position:sticky;top:0;z-index:20;background:rgba(248,246,251,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar .wrap{padding-block:10px 8px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;font:500 17px/1.2 var(--f-body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:13px 46px 13px 42px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--muted);font-weight:400;font-size:15px}
+.search input:focus{outline:none;border-color:var(--rose-ink)}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:var(--sunk);color:var(--ink);font:600 16px/1 var(--f-body);cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:9px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:500 13px/1 var(--f-body);padding:8px 12px;border-radius:99px;border:0;background:var(--sunk);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed="true"]{background:var(--rose-ink);color:var(--surface)}
+.chips button small{font:500 10.5px var(--f-mono);opacity:.7;margin-left:4px}
+.count{margin-top:7px;font:500 11.5px var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+
+.grp{padding-top:22px}
+.grp h2{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font:600 15px/1.3 var(--f-body)}
+.grp h2 small{font:400 11px var(--f-mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.w{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.w:hover{border-color:var(--rose-ink)}
+.w .show{all:unset;box-sizing:border-box;display:grid;gap:1px;width:100%;padding:12px 44px 12px 14px;cursor:pointer;border-radius:14px}
+.w .show:focus-visible{outline:2px solid var(--lav-ink)}
+.w .zh{font-size:20px;line-height:1.35;word-break:break-all}
+.w .rd{font:600 14.5px/1.4 var(--f-body);color:var(--rose-ink)}
+.w .py{font:400 11.5px/1.4 var(--f-mono);color:var(--muted)}
+.w .th{font-size:13.5px;line-height:1.45}
+.w .cat{font:500 10.5px var(--f-mono);color:var(--lav-ink);letter-spacing:.04em}
+.w mark{background:var(--butter);color:inherit;border-radius:3px;padding:0 1px}
+.star{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--line);font-size:19px;line-height:1;cursor:pointer}
+.star[aria-pressed="true"]{color:#d9a21b}
+.star:hover{background:var(--sunk)}
+.empty{margin:36px 0;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.tip{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:var(--butter);color:var(--butter-ink);font-size:13px}
+
+.ov{position:fixed;inset:0;z-index:50;background:rgba(248,246,251,.97);display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));text-align:center}
+.ov .zh{font-size:clamp(40px,12vw,96px);line-height:1.2;word-break:break-all}
+.ov .rd{margin:16px 0 0;font:600 clamp(18px,4.5vw,26px)/1.4 var(--f-body);color:var(--rose-ink)}
+.ov .py{margin:6px 0 0;font:400 14px var(--f-mono);color:var(--muted)}
+.ov .th{margin:6px 0 0;color:var(--muted)}
+.ov .row{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.btn{font:600 14px var(--f-body);border:0;border-radius:99px;padding:11px 18px;cursor:pointer;background:var(--rose-ink);color:var(--surface)}
+.btn.ghost{background:var(--sunk);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{padding-block:40px 36px;text-align:center;font:500 11px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.foot a{color:var(--rose-ink)}
+</style>
+</head><body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="label">Pocket words · 5–11 Dec 2026</div>
+      <h1>Beijing <i>Words</i></h1>
+      <p>คำและประโยคจีนที่ใช้บ่อยในทริป พร้อมคำอ่านไทย พิมพ์ค้นหาได้ทั้งไทย คำอ่าน pinyin จีน หรืออังกฤษ แตะคำเพื่อแสดงตัวใหญ่ให้คนอ่าน</p>
+      <a class="back" href="/beijing26/">← กลับไป Travel Book</a>
+    </div>
+    <div class="seal" aria-hidden="true">词语</div>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="search">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ค้นหา เช่น ห้องน้ำ, เผ็ด, xie xie, 出口, toilet" aria-label="ค้นหาคำ">
+    <button class="clear" id="clear" type="button" aria-label="ล้างคำค้นหา" hidden>×</button>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="หมวด"></div>
+  <div class="count" id="count" role="status" aria-live="polite"></div>
+</div></div>
+
+<main class="wrap">
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden><b>ไม่พบคำนี้</b>ลองพิมพ์ให้สั้นลง พิมพ์ไม่ต้องใส่วรรณยุกต์ก็ได้ หรือลองพิมพ์เป็น pinyin / อังกฤษ</div>
+  <p class="tip">คำอ่านไทยเป็นเสียงโดยประมาณ วรรณยุกต์จีนไม่ตรงกับไทยทุกคำ ถ้าคนฟังไม่เข้าใจ แตะคำแล้วให้อีกฝ่ายอ่านตัวจีนบนจอแทน · กด ☆ เพื่อเก็บคำที่ใช้บ่อยไว้ในหมวด ★ ที่บันทึก</p>
+  <footer class="foot"><p>Beijing &amp; Tianjin · Winter 2026</p><p><a href="/beijing26/">Travel Book</a> · <a href="#top" id="toTop">กลับขึ้นด้านบน ↑</a></p></footer>
+</main>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="แสดงข้อความภาษาจีน">
+  <div><div class="zh" id="ovZh" lang="zh-Hans"></div><p class="rd" id="ovRd"></p><p class="py" id="ovPy"></p><p class="th" id="ovTh"></p>
+  <div class="row"><button class="btn" type="button" id="ovCopy">คัดลอก</button><button class="btn ghost" type="button" id="ovClose">ปิด</button></div></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* each line: 中文 | pinyin | คำอ่านไทย | ความหมาย | english (for search) */
+const GROUPS = [
+["ทักทาย · พื้นฐาน",`
+你好|nǐ hǎo|หนีห่าว|สวัสดี|hello
+您好|nín hǎo|หนินห่าว|สวัสดี (สุภาพ)|hello polite
+谢谢|xièxie|เซี่ยเซีย|ขอบคุณ|thank you thanks
+非常感谢|fēicháng gǎnxiè|เฟยฉาง ก่านเซี่ย|ขอบคุณมาก|thank you very much
+不客气|bú kèqi|ปู๋เค่อชี|ไม่เป็นไร (ตอบคำขอบคุณ)|you're welcome
+对不起|duìbuqǐ|ตุ้ยปู้ฉี่|ขอโทษ|sorry
+不好意思|bù hǎoyìsi|ปู้ห่าวอี้ซือ|ขอโทษ / ขอทางหน่อย|excuse me
+没关系|méi guānxi|เหมยกวนซี|ไม่เป็นไร|it's ok never mind
+再见|zàijiàn|ไจ้เจี้ยน|ลาก่อน|goodbye bye
+是|shì|ซื่อ|ใช่|yes
+不是|bú shì|ปู๋ซื่อ|ไม่ใช่|no not
+对|duì|ตุ้ย|ถูกต้อง ใช่แล้ว|correct right
+好的|hǎo de|ห่าวเตอ|ได้ / โอเค|ok okay sure
+可以|kěyǐ|เขออี่|ได้|can ok allowed
+不可以|bù kěyǐ|ปู้เขออี่|ไม่ได้|cannot not allowed
+可以吗|kěyǐ ma|เขออี่ มะ|ได้ไหม|is it ok can I
+要|yào|เย่า|เอา / ต้องการ|want need
+不要|bú yào|ปู๋เย่า|ไม่เอา|don't want no thanks
+有|yǒu|โหย่ว|มี|have there is
+没有|méiyǒu|เหมยโหย่ว|ไม่มี|don't have none
+请|qǐng|ฉิ่ง|กรุณา / เชิญ|please
+请问|qǐngwèn|ฉิ่งเวิ่น|ขอถามหน่อย|excuse me may I ask
+等一下|děng yíxià|เติ่ง อี๋เซี่ย|รอสักครู่|wait a moment
+慢一点|màn yìdiǎn|ม่าน อี้เตี่ยน|ช้าลงหน่อย|slower slowly
+再说一遍|zài shuō yí biàn|ไจ้ซัว อี๋เปี้ยน|พูดอีกครั้งได้ไหม|say again repeat
+我听不懂|wǒ tīng bù dǒng|หว่อ ทิง ปู้ต่ง|ฉันฟังไม่เข้าใจ|I don't understand
+我听不懂中文。|Wǒ tīng bù dǒng Zhōngwén.|หว่อ ทิง ปู้ต่ง จงเหวิน|ฉันฟังภาษาจีนไม่เข้าใจ|I don't understand Chinese
+我不会说中文|wǒ bú huì shuō Zhōngwén|หว่อ ปู๋ฮุ่ย ซัว จงเหวิน|ฉันพูดจีนไม่เป็น|I can't speak Chinese
+你会说英文吗|nǐ huì shuō Yīngwén ma|หนี่ ฮุ่ย ซัว อิงเหวิน มะ|คุณพูดอังกฤษได้ไหม|do you speak English
+请写下来。|Qǐng xiě xiàlai.|ฉิง เสี่ย เซี่ยไล|ช่วยเขียนให้ดูหน่อย|write it down
+请用手机翻译|qǐng yòng shǒujī fānyì|ฉิ่ง ย่ง โส่วจี ฟานอี้|ช่วยพิมพ์ในแอปแปลหน่อย|translate phone app
+我是泰国人。|Wǒ shì Tàiguó rén.|หว่อ ซื่อ ไท่กั๋วเหริน|ฉันเป็นคนไทย|I am Thai
+我们是游客|wǒmen shì yóukè|หว่อเมิน ซื่อ โหยวเค่อ|เราเป็นนักท่องเที่ยว|we are tourists
+这是什么|zhè shì shénme|เจ้อซื่อ เสินเมอ|นี่คืออะไร|what is this
+多少|duōshao|ตัวเซา|เท่าไหร่ / กี่|how much how many
+哪里|nǎlǐ|หนาหลี่|ที่ไหน|where
+什么时候|shénme shíhou|เสินเมอ สือโฮว|เมื่อไหร่|when
+为什么|wèi shénme|เว่ยเสินเมอ|ทำไม|why
+怎么走|zěnme zǒu|เจิ่นเมอ โจ่ว|ไปยังไง|how to get there directions
+太好了|tài hǎo le|ไท่ห่าวเลอ|ดีมาก เยี่ยมเลย|great
+没问题|méi wèntí|เหมย เวิ่นถี|ไม่มีปัญหา|no problem
+我知道了|wǒ zhīdào le|หว่อ จือเต้าเลอ|เข้าใจแล้ว / รู้แล้ว|got it I see
+不知道|bù zhīdào|ปู้ จือเต้า|ไม่รู้|I don't know
+`],
+["ตัวเลข · เงิน · จ่าย",`
+一|yī|อี|1|one 1
+二|èr|เอ้อร์|2|two 2
+两|liǎng|เหลี่ยง|2 (ใช้นับ เช่น 2 คน 2 แก้ว)|two count
+三|sān|ซาน|3|three 3
+四|sì|ซื่อ|4|four 4
+五|wǔ|อู่|5|five 5
+六|liù|ลิ่ว|6|six 6
+七|qī|ชี|7|seven 7
+八|bā|ปา|8|eight 8
+九|jiǔ|จิ่ว|9|nine 9
+十|shí|สือ|10|ten 10
+二十|èrshí|เอ้อร์สือ|20|twenty 20
+五十|wǔshí|อู่สือ|50|fifty 50
+一百|yìbǎi|อี้ไป่|100|hundred 100
+一千|yìqiān|อี้เชียน|1,000|thousand 1000
+一万|yíwàn|อี๋ว่าน|10,000|ten thousand 10000
+块|kuài|ไคว่|หยวน (ภาษาพูด)|yuan kuai money
+元|yuán|หยวน|หยวน|yuan rmb
+多少钱？|Duōshao qián?|ตัวเซา เฉียน|เท่าไหร่|how much price
+一共多少钱|yígòng duōshao qián|อี๋ก้ง ตัวเซา เฉียน|รวมทั้งหมดเท่าไหร่|total how much
+太贵了|tài guì le|ไท่ กุ้ยเลอ|แพงไป|too expensive
+可以便宜一点吗？|Kěyǐ piányi yìdiǎn ma?|เขออี่ เผียนอี อี้เตี่ยน มะ|ลดหน่อยได้ไหม|cheaper discount bargain
+扫码|sǎo mǎ|เสาหม่า|สแกน QR|scan qr code
+我扫你|wǒ sǎo nǐ|หวอเสาหนี่|ฉันสแกนของคุณ|I scan your code
+你扫我|nǐ sǎo wǒ|หนีเสาหว่อ|คุณสแกนของฉัน|you scan my code
+可以用支付宝吗？|Kěyǐ yòng Zhīfùbǎo ma?|เขออี่ ย่ง จือฟู่เป่า มะ|จ่ายด้วย Alipay ได้ไหม|alipay pay
+可以用微信支付吗？|Kěyǐ yòng Wēixìn Zhīfù ma?|เขออี่ ย่ง เวยซิ่น จือฟู่ มะ|จ่ายด้วย WeChat Pay ได้ไหม|wechat pay
+可以刷卡吗？|Kěyǐ shuā kǎ ma?|เขออี่ ซัวข่า มะ|รูดบัตรได้ไหม|credit card
+现金|xiànjīn|เซี่ยนจิน|เงินสด|cash
+小票|xiǎopiào|เสี่ยวเพี่ยว|ใบเสร็จ|receipt
+发票|fāpiào|ฟาเพี่ยว|ใบกำกับภาษี|invoice tax receipt
+找零|zhǎo líng|จ่าว หลิง|เงินทอน|change coins
+付好了|fù hǎo le|ฟู่ ห่าวเลอ|จ่ายแล้ว|paid already
+ATM在哪里|ATM zài nǎlǐ|เอทีเอ็ม ไจ้หนาหลี่|ตู้ ATM อยู่ไหน|atm where
+`],
+["เวลา · วัน",`
+今天|jīntiān|จินเทียน|วันนี้|today
+明天|míngtiān|หมิงเทียน|พรุ่งนี้|tomorrow
+昨天|zuótiān|จั๋วเทียน|เมื่อวาน|yesterday
+早上|zǎoshang|เจ่าซัง|ตอนเช้า|morning
+中午|zhōngwǔ|จงอู่|ตอนเที่ยง|noon
+下午|xiàwǔ|เซี่ยอู่|ตอนบ่าย|afternoon
+晚上|wǎnshang|หว่านซัง|ตอนเย็น / กลางคืน|evening night
+现在|xiànzài|เซี่ยนไจ้|ตอนนี้|now
+现在几点|xiànzài jǐ diǎn|เซี่ยนไจ้ จี๋เตี่ยน|ตอนนี้กี่โมง|what time is it
+点|diǎn|เตี่ยน|โมง / นาฬิกา|o'clock
+半|bàn|ป้าน|ครึ่ง (เช่น 3 โมงครึ่ง)|half thirty
+分钟|fēnzhōng|เฟินจง|นาที|minute
+小时|xiǎoshí|เสี่ยวสือ|ชั่วโมง|hour
+多长时间|duō cháng shíjiān|ตัว ฉาง สือเจียน|ใช้เวลานานแค่ไหน|how long
+几点开门|jǐ diǎn kāimén|จี๋เตี่ยน ไคเหมิน|เปิดกี่โมง|what time open
+几点关门？|Jǐ diǎn guānmén?|จี๋เตี่ยน กวนเหมิน|ปิดกี่โมง|what time close
+营业时间|yíngyè shíjiān|อิ๋งเย่ สือเจียน|เวลาทำการ|opening hours
+星期一|xīngqī yī|ซิงชี อี|วันจันทร์|monday
+星期天|xīngqī tiān|ซิงชี เทียน|วันอาทิตย์|sunday
+周一闭馆|zhōuyī bìguǎn|โจวอี ปี้ก่วน|ปิดวันจันทร์|closed monday
+马上|mǎshàng|หม่าซ่าง|เดี๋ยวนี้ / ทันที|right away immediately
+来不及了|láibují le|ไหลปู้จี๋เลอ|ไม่ทันแล้ว|no time too late
+`],
+["ทิศทาง · เดินทาง",`
+左边|zuǒbian|จั่วเปียน|ซ้าย|left
+右边|yòubian|โย่วเปียน|ขวา|right
+往左拐|wǎng zuǒ guǎi|หวัง จั๋ว ไก่|เลี้ยวซ้าย|turn left
+往右拐|wǎng yòu guǎi|หวั่ง โย่ว ไก่|เลี้ยวขวา|turn right
+一直走|yìzhí zǒu|อี้จื๋อ โจ่ว|ตรงไป|go straight
+前面|qiánmiàn|เฉียนเมี่ยน|ข้างหน้า|ahead front
+后面|hòumiàn|โฮ่วเมี่ยน|ข้างหลัง|behind back
+旁边|pángbiān|ผางเปียน|ข้าง ๆ|next to beside
+对面|duìmiàn|ตุ้ยเมี่ยน|ฝั่งตรงข้าม|opposite across
+这里|zhèlǐ|เจ้อหลี่|ที่นี่|here
+那里|nàlǐ|น่าหลี่|ที่นั่น|there
+远吗|yuǎn ma|หย่วน มะ|ไกลไหม|is it far
+近|jìn|จิ้น|ใกล้|near close
+走路多久|zǒulù duō jiǔ|โจ่วลู่ ตัว จิ่ว|เดินกี่นาที|how long to walk
+东|dōng|ตง|ตะวันออก|east
+西|xī|ซี|ตะวันตก|west
+南|nán|หนาน|ใต้|south
+北|běi|เป่ย|เหนือ|north
+地图|dìtú|ตี้ถู|แผนที่|map
+请带我去这里|qǐng dài wǒ qù zhèlǐ|ฉิ่ง ไต้ หว่อ ชวี่ เจ้อหลี่|ช่วยพาไปที่นี่|take me here
+我迷路了。|Wǒ mílù le.|หว่อ หมีลู่ เลอ|ฉันหลงทาง|I'm lost
+`],
+["DiDi · แท็กซี่",`
+你好，我要去这里。|Nǐ hǎo, wǒ yào qù zhèlǐ.|หนีห่าว หว่อเย่าชวี่เจ้อหลี่|สวัสดี ฉันจะไปที่นี่|hello I want to go here taxi
+打车|dǎchē|ต่าเชอ|เรียกรถ|call a car taxi
+出租车|chūzūchē|ชูจูเชอ|แท็กซี่|taxi cab
+网约车|wǎngyuēchē|หวั่งเยวเชอ|รถเรียกผ่านแอป (DiDi)|ride hailing didi
+网约车在哪里坐？|Wǎngyuēchē zài nǎlǐ zuò?|หวั่งเยวเชอ ไจ้หนาหลี่ จั้ว|ขึ้นรถ DiDi ได้ที่ไหน|where pick up didi
+师傅|shīfu|ซือฟุ|คุณคนขับ (คำเรียก)|driver sir
+你在哪里？|Nǐ zài nǎlǐ?|หนี่ไจ้หนาหลี่|คุณอยู่ตรงไหน (ถามคนขับ)|where are you driver
+你到哪儿了|nǐ dào nǎr le|หนี่ เต้า หน่าร์ เลอ|คุณถึงไหนแล้ว|where are you now
+我在这里等你。|Wǒ zài zhèlǐ děng nǐ.|หว่อไจ้เจ้อหลี่ เติ๋งหนี่|ฉันรออยู่ตรงนี้|I'm waiting here
+我们在门口|wǒmen zài ménkǒu|หว่อเมิน ไจ้ เหมินโข่ว|เราอยู่หน้าประตู|we're at the entrance
+我穿黑色外套|wǒ chuān hēisè wàitào|หว่อ ชวน เฮยเซ่อ ไว่เท่า|ฉันใส่เสื้อโค้ทสีดำ|I'm wearing a black coat
+车牌号是多少|chēpái hào shì duōshao|เชอไผ เฮ่า ซื่อ ตัวเซา|ทะเบียนรถเบอร์อะไร|license plate number
+请打开后备箱。|Qǐng dǎkāi hòubèixiāng.|ฉิ่ง ต่าไค โฮ่วเป้ยเซียง|ช่วยเปิดท้ายรถหน่อย|open the trunk boot
+我们有两个大行李。|Wǒmen yǒu liǎng ge dà xíngli.|หว่อเมิน โหยว เหลี่ยงเกอ ต้า สิงลี่|เรามีกระเป๋าใหญ่ 2 ใบ|two big suitcases luggage
+请开一下暖气。|Qǐng kāi yíxià nuǎnqì.|ฉิ่งไค อี๋เซี่ย หน่วนชี่|ช่วยเปิดฮีตเตอร์หน่อย|turn on heater
+请开慢一点。|Qǐng kāi màn yìdiǎn.|ฉิ่งไค ม่าน อี้เตี่ยน|ขับช้าลงหน่อย|drive slower
+请走最快的路|qǐng zǒu zuì kuài de lù|ฉิง โจ่ว จุ้ยไคว่เตอ ลู่|ไปทางที่เร็วที่สุด|fastest route
+大概多久到|dàgài duō jiǔ dào|ต้ากั้ย ตัวจิ่ว เต้า|อีกนานแค่ไหนถึง|how long until we arrive
+到了吗|dào le ma|เต้าเลอ มะ|ถึงหรือยัง|are we there
+请在这里停车。|Qǐng zài zhèlǐ tíngchē.|ฉิ่งไจ้เจ้อหลี่ ถิงเชอ|จอดตรงนี้|stop here please
+就在这里下车|jiù zài zhèlǐ xià chē|จิ้ว ไจ้ เจ้อหลี่ เซี่ยเชอ|ลงตรงนี้เลย|get off here
+`],
+["รถไฟ · ใต้ดิน · สถานี",`
+火车站|huǒchēzhàn|หั่วเชอจ้าน|สถานีรถไฟ|train station
+高铁|gāotiě|เกาเถี่ย|รถไฟความเร็วสูง|high speed train hsr
+地铁|dìtiě|ตี้เถี่ย|รถไฟใต้ดิน|subway metro
+地铁站|dìtiě zhàn|ตี้เถี่ยจ้าน|สถานีรถไฟใต้ดิน|subway station
+北京南站|Běijīng Nán Zhàn|เป่ยจิง หนานจ้าน|สถานีปักกิ่งใต้|beijing south station
+天津站|Tiānjīn Zhàn|เทียนจิน จ้าน|สถานีเทียนจิน|tianjin station
+票|piào|เพี่ยว|ตั๋ว|ticket
+车次|chēcì|เชอชื่อ|เลขขบวน|train number
+二等座|èr děng zuò|เอ้อร์เติ่งจั้ว|ชั้นสอง|second class seat
+车厢|chēxiāng|เชอเซียง|ตู้รถ|carriage coach
+站台|zhàntái|จ้านไถ|ชานชาลา|platform
+候车室|hòuchēshì|โฮ่วเชอซื่อ|ห้องรอรถ|waiting room
+进站口在哪里？|Jìnzhànkǒu zài nǎlǐ?|จิ้นจ้านโข่ว ไจ้หนาหลี่|ทางเข้าสถานีอยู่ไหน|station entrance where
+出站口在哪里？|Chūzhànkǒu zài nǎlǐ?|ชูจ้านโข่ว ไจ้หนาหลี่|ทางออกสถานีอยู่ไหน|station exit where
+这是我的护照。|Zhè shì wǒ de hùzhào.|เจ้อซื่อ หว่อเตอ ฮู่เจ้า|นี่พาสปอร์ตของฉัน|this is my passport
+几号检票口？|Jǐ hào jiǎnpiàokǒu?|จี่เฮ่า เจี่ยนเพี่ยวโข่ว|ประตูตรวจตั๋วเบอร์อะไร|which ticket gate
+这趟车去天津站吗？|Zhè tàng chē qù Tiānjīn Zhàn ma?|เจ้อทั่งเชอ ชวี่ เทียนจินจ้าน มะ|ขบวนนี้ไปสถานีเทียนจินไหม|does this train go to tianjin
+我的座位在哪里？|Wǒ de zuòwèi zài nǎlǐ?|หว่อเตอ จั้วเว่ย ไจ้หนาหลี่|ที่นั่งของฉันอยู่ไหน|where is my seat
+晚点|wǎndiǎn|หวานเตี่ยน|ล่าช้า|delayed late
+换乘|huànchéng|ฮ่วนเฉิง|เปลี่ยนสาย|transfer change line
+几号线|jǐ hào xiàn|จี่เฮ่าเซี่ยน|สายอะไร|which line
+下一站|xià yí zhàn|เซี่ย อี๋ จ้าน|สถานีหน้า|next station
+在哪儿下车|zài nǎr xià chē|ไจ้ หน่าร์ เซี่ยเชอ|ลงที่ไหน|where to get off
+`],
+["สนามบิน",`
+机场|jīchǎng|จีฉ่าง|สนามบิน|airport
+首都机场|Shǒudū Jīchǎng|โส่วตู จีฉ่าง|สนามบินปักกิ่ง Capital (PEK)|beijing capital airport pek
+三号航站楼|sān hào hángzhànlóu|ซานเฮ่า หางจ้านโหลว|อาคารผู้โดยสาร 3 (T3)|terminal 3 t3
+国际出发|guójì chūfā|กั๋วจี้ ชูฟา|ขาออกระหว่างประเทศ|international departures
+到达|dàodá|เต้าต๋า|ขาเข้า|arrivals
+值机|zhíjī|จื๋อจี|เช็กอิน|check in counter
+登机牌|dēngjīpái|เติงจีไผ|บอร์ดดิ้งพาส|boarding pass
+登机口|dēngjīkǒu|เติงจีโข่ว|ประตูขึ้นเครื่อง|gate
+托运行李|tuōyùn xíngli|ทัวยวิ่น สิงลี่|โหลดกระเป๋า|checked baggage
+行李提取|xíngli tíqǔ|สิงลี่ ถีฉวี่|รับกระเป๋า|baggage claim
+安检|ānjiǎn|อานเจี่ยน|ตรวจความปลอดภัย|security check
+边检|biānjiǎn|เปียนเจี่ยน|ตรวจคนเข้าเมือง|immigration
+海关|hǎiguān|ไห่กวน|ศุลกากร|customs
+充电宝|chōngdiànbǎo|ชงเตี้ยนเป่า|พาวเวอร์แบงก์|power bank
+泰国航空|Tàiguó Hángkōng|ไท่กั๋ว หางคง|การบินไทย|thai airways
+`],
+["โรงแรม",`
+酒店|jiǔdiàn|จิ่วเตี้ยน|โรงแรม|hotel
+我有预订，名字是这个。|Wǒ yǒu yùdìng, míngzi shì zhège.|หวอโหย่ว ยวี่ติ้ง หมิงจึ ซื่อ เจ้อเกอ|ฉันจองไว้แล้ว ชื่อนี้|I have a reservation booking
+入住|rùzhù|รู่จู้|เช็กอิน|check in
+可以提前入住吗？|Kěyǐ tíqián rùzhù ma?|เขออี่ ถีเฉียน รู่จู้ มะ|เช็กอินก่อนเวลาได้ไหม|early check in
+可以先寄存行李吗？|Kěyǐ xiān jìcún xíngli ma?|เขออี่ เซียน จี้ฉุน สิงลี่ มะ|ฝากกระเป๋าไว้ก่อนได้ไหม|store luggage
+房卡|fángkǎ|ฝางข่า|คีย์การ์ด|room key card
+押金|yājīn|ยาจิน|เงินมัดจำ|deposit
+我的房间号是…|wǒ de fángjiān hào shì…|หว่อเตอ ฝางเจียนเฮ่า ซื่อ…|ห้องของฉันเบอร์…|my room number is
+早餐几点？在哪里？|Zǎocān jǐ diǎn? Zài nǎlǐ?|เจ่าชาน จี๋เตี่ยน? ไจ้หนาหลี่|อาหารเช้ากี่โมง ที่ไหน|breakfast time where
+Wi-Fi 密码是多少？|Wi-Fi mìmǎ shì duōshao?|ไวไฟ มี่หม่า ซื่อ ตัวเซา|รหัส Wi-Fi คืออะไร|wifi password
+房间太冷了。|Fángjiān tài lěng le.|ฝางเจียน ไท่ เหลิ่งเลอ|ห้องหนาวเกินไป|room too cold
+暖气不热|nuǎnqì bú rè|หน่วนชี่ ปู๋เร่อ|ฮีตเตอร์ไม่อุ่น|heater not working
+空调|kōngtiáo|คงเถียว|แอร์ / เครื่องปรับอากาศ|air conditioner
+热水|rè shuǐ|เร่อสุ่ย|น้ำร้อน|hot water
+毛巾|máojīn|เหมาจิน|ผ้าเช็ดตัว|towel
+牙刷|yáshuā|หยาซัว|แปรงสีฟัน|toothbrush
+拖鞋|tuōxié|ทัวเสีย|รองเท้าแตะ|slippers
+吹风机|chuīfēngjī|ชุยเฟิงจี|ไดร์เป่าผม|hair dryer
+插头|chātóu|ชาโถว|ปลั๊ก|plug socket
+转换插头|zhuǎnhuàn chātóu|จ่วนฮ่วน ชาโถว|ปลั๊กแปลง|adapter
+矿泉水|kuàngquánshuǐ|ค่วงเฉวียนสุ่ย|น้ำแร่|mineral water bottle
+打扫房间|dǎsǎo fángjiān|ต๋าเส่า ฝางเจียน|ทำความสะอาดห้อง|clean the room housekeeping
+请明天早上叫醒我|qǐng míngtiān zǎoshang jiàoxǐng wǒ|ฉิ่ง หมิงเทียน เจ่าซัง เจี้ยวสิ่ง หว่อ|ช่วยโทรปลุกพรุ่งนี้เช้า|wake up call
+外卖可以送到房间吗|wàimài kěyǐ sòng dào fángjiān ma|ไว่ไม่ เขออี่ ซ่งเต้า ฝางเจียน มะ|เดลิเวอรีส่งถึงห้องได้ไหม|delivery to room
+我要退房。|Wǒ yào tuìfáng.|หว่อเย่า ทุ่ยฝาง|ขอเช็กเอาต์|check out
+请帮我叫车去机场。|Qǐng bāng wǒ jiào chē qù jīchǎng.|ฉิ่ง ปัง หว่อ เจี้ยวเชอ ชวี่ จีฉ่าง|ช่วยเรียกรถไปสนามบินให้หน่อย|taxi to airport
+`],
+["ร้านอาหาร",`
+两位。|Liǎng wèi.|เหลี่ยง เว่ย|สองที่|table for two
+有位子吗|yǒu wèizi ma|โหย่ว เว่ยจึ มะ|มีที่ว่างไหม|any seats table
+排队|páiduì|ไผตุ้ย|ต่อคิว|queue line up
+要等多久|yào děng duō jiǔ|เย่า เติ่ง ตัวจิ่ว|ต้องรอนานไหม|how long wait
+服务员|fúwùyuán|ฝูอู้หยวน|พนักงาน (เรียก)|waiter
+菜单|càidān|ไช่ตาน|เมนู|menu
+有图片菜单吗？|Yǒu túpiàn càidān ma?|โหย่ว ถูเพี่ยน ไช่ตาน มะ|มีเมนูรูปภาพไหม|picture menu
+扫码点餐|sǎo mǎ diǎn cān|เสาหม่า เตี่ยนชาน|สแกน QR สั่งอาหาร|scan qr to order
+推荐什么？|Tuījiàn shénme?|ทุยเจี้ยน เสินเมอ|แนะนำอะไรดี|what do you recommend
+我要这个。|Wǒ yào zhège.|หว่อเย่า เจ้อเกอ|เอาอันนี้|I want this one
+这个辣吗|zhège là ma|เจ้อเกอ ล่า มะ|อันนี้เผ็ดไหม|is this spicy
+不要辣。|Bú yào là.|ปู๋เย่า ล่า|ไม่เอาเผ็ด|not spicy
+微辣。|Wēi là.|เวย ล่า|เผ็ดนิดเดียว|mild spicy
+不要香菜。|Bú yào xiāngcài.|ปู๋เย่า เซียงไช่|ไม่ใส่ผักชี|no coriander cilantro
+少油|shǎo yóu|ส่าว โหยว|น้ำมันน้อย|less oil
+少盐|shǎo yán|ส่าว เหยียน|เค็มน้อย|less salt
+不要味精|bú yào wèijīng|ปู๋เย่า เว่ยจิง|ไม่ใส่ผงชูรส|no msg
+我不吃猪肉|wǒ bù chī zhūròu|หว่อ ปู้ชือ จูโร่ว|ฉันไม่กินหมู|I don't eat pork
+我对花生过敏|wǒ duì huāshēng guòmǐn|หว่อ ตุ้ย ฮัวเซิง กั้วหมิ่น|ฉันแพ้ถั่วลิสง|peanut allergy
+烤鸭要半只。|Kǎoyā yào bàn zhī.|เข่ายา เย่า ป้านจือ|เป็ดย่างครึ่งตัว|half duck
+米饭|mǐfàn|หมี่ฟ่าน|ข้าวสวย|rice
+再来一个|zài lái yí ge|ไจ้ไหล อี๋เก้อ|ขออีกอัน|one more
+够了|gòu le|โก้วเลอ|พอแล้ว|enough
+有热水吗？|Yǒu rè shuǐ ma?|โหย่ว เร่อสุ่ย มะ|มีน้ำร้อนไหม|hot water
+筷子|kuàizi|ไคว่จึ|ตะเกียบ|chopsticks
+勺子|sháozi|เสาจึ|ช้อน|spoon
+碗|wǎn|หว่าน|ชาม|bowl
+纸巾|zhǐjīn|จื่อจิน|ทิชชู|tissue napkin
+好吃|hǎochī|ห่าวชือ|อร่อย|delicious tasty
+打包。|Dǎbāo.|ต่าเปา|ห่อกลับ|take away to go doggy bag
+买单。|Mǎidān.|หม่ายตาน|เช็กบิล|bill check please
+`],
+["เมนู · ของกิน",`
+北京烤鸭|Běijīng kǎoyā|เป่ยจิง เข่ายา|เป็ดปักกิ่ง|peking duck
+饺子|jiǎozi|เจี่ยวจึ|เกี๊ยวจีน|dumplings
+包子|bāozi|เปาจึ|ซาลาเปา|steamed bun
+狗不理包子|Gǒubùlǐ bāozi|โก่วปู้หลี่ เปาจึ|ซาลาเปาโก่วปู้หลี่ (เทียนจิน)|goubuli bun tianjin
+煎饼果子|jiānbing guǒzi|เจียนปิง กั่วจึ|เครปเทียนจิน|jianbing crepe tianjin
+麻花|máhuā|หมาฮัว|ขนมแป้งทอดบิดเกลียว (เทียนจิน)|mahua twist tianjin
+耳朵眼炸糕|ěrduoyǎn zhágāo|เอ่อร์ตัวเหยี่ยน จ๋าเกา|ขนมทอดไส้ถั่วแดง (เทียนจิน)|fried cake tianjin
+炸酱面|zhájiàngmiàn|จ๋าเจี้ยงเมี่ยน|บะหมี่ซอสเต้าเจี้ยวปักกิ่ง|zhajiang noodles
+涮羊肉|shuàn yángròu|ซ่วน หยางโร่ว|หม้อไฟเนื้อแกะปักกิ่ง|lamb hot pot
+火锅|huǒguō|หั่วกัว|หม้อไฟ / สุกี้|hot pot
+羊肉串|yángròu chuàn|หยางโร่ว ช่วน|เนื้อแกะเสียบไม้|lamb skewer
+糖葫芦|tánghúlu|ถังหูลู|ผลไม้เคลือบน้ำตาลเสียบไม้|candied hawthorn
+馄饨|húntun|หุนถุน|เกี๊ยวน้ำ|wonton
+面条|miàntiáo|เมี่ยนเถียว|บะหมี่|noodles
+炒饭|chǎofàn|ฉ่าวฟ่าน|ข้าวผัด|fried rice
+粥|zhōu|โจว|โจ๊ก|congee porridge
+辣椒炒肉|làjiāo chǎo ròu|ล่าเจียว ฉ่าวโร่ว|หมูผัดพริก|chili pork
+鸡肉|jīròu|จีโร่ว|ไก่|chicken
+牛肉|niúròu|หนิวโร่ว|เนื้อวัว|beef
+猪肉|zhūròu|จูโร่ว|หมู|pork
+羊肉|yángròu|หยางโร่ว|เนื้อแกะ|lamb mutton
+鱼|yú|ยวี๋|ปลา|fish
+虾|xiā|เซีย|กุ้ง|shrimp prawn
+鸡蛋|jīdàn|จีต้าน|ไข่|egg
+蔬菜|shūcài|ซูไช่|ผัก|vegetables
+豆腐|dòufu|โต้วฟุ|เต้าหู้|tofu
+素食|sùshí|ซู่สือ|อาหารเจ / มังสวิรัติ|vegetarian
+甜点|tiándiǎn|เถียนเตี่ยน|ของหวาน|dessert
+辣|là|ล่า|เผ็ด|spicy hot
+甜|tián|เถียน|หวาน|sweet
+酸|suān|ซวน|เปรี้ยว|sour
+咸|xián|เสียน|เค็ม|salty
+`],
+["เครื่องดื่ม · HEYTEA · กาแฟ",`
+喜茶|Xǐchá|สี่ฉา|HEYTEA|heytea tea shop
+奶茶|nǎichá|หน่ายฉา|ชานม|milk tea
+珍珠|zhēnzhū|เจินจู|ไข่มุก|boba pearls
+热的，少糖。|Rè de, shǎo táng.|เร่อเตอ ส่าวถัง|แบบร้อน หวานน้อย|hot less sugar
+三分糖。|Sān fēn táng.|ซาน เฟิน ถัง|หวาน 30%|30% sugar
+不加糖|bù jiā táng|ปู้เจีย ถัง|ไม่ใส่น้ำตาล|no sugar
+少冰。|Shǎo bīng.|ส่าว ปิง|น้ำแข็งน้อย|less ice
+去冰。|Qù bīng.|ชวี่ ปิง|ไม่ใส่น้ำแข็ง|no ice
+热的|rè de|เร่อเตอ|ร้อน|hot
+冰的|bīng de|ปิงเตอ|เย็น|iced cold
+常温|chángwēn|ฉางเวิน|อุณหภูมิห้อง|room temperature
+中杯|zhōng bēi|จงเปย|แก้วกลาง|medium cup
+大杯。|Dà bēi.|ต้า เปย|แก้วใหญ่|large cup
+咖啡|kāfēi|คาเฟย|กาแฟ|coffee
+一杯热美式。|Yì bēi rè měishì.|อี้เปย เร่อ เหม่ยซื่อ|อเมริกาโน่ร้อน 1 แก้ว|hot americano
+拿铁|nátiě|หนาเถี่ย|ลาเต้|latte
+燕麦奶|yànmàinǎi|เยี่ยนไม่หน่าย|นมโอ๊ต|oat milk
+茶|chá|ฉา|ชา|tea
+绿茶|lǜchá|ลวี่ฉา|ชาเขียว|green tea
+水|shuǐ|สุ่ย|น้ำ|water
+啤酒|píjiǔ|ผีจิ่ว|เบียร์|beer
+可乐|kělè|เข่อเล่อ|โคล่า|cola coke
+在这里喝。|Zài zhèlǐ hē.|ไจ้เจ้อหลี่ เฮอ|ดื่มที่นี่|for here
+带走。|Dàizǒu.|ไต้โจ่ว|กลับบ้าน|take away to go
+取餐号|qǔcān hào|ฉวี่ชาน เฮ่า|เลขรับอาหาร / เครื่องดื่ม|pickup number order number
+`],
+["ช็อปปิ้ง",`
+商场|shāngchǎng|ซางฉ่าง|ห้าง|mall shopping center
+超市|chāoshì|เชาซื่อ|ซูเปอร์มาร์เก็ต|supermarket
+便利店|biànlìdiàn|เปี้ยนลี่เตี้ยน|ร้านสะดวกซื้อ|convenience store
+纪念品|jìniànpǐn|จี้เนี่ยนผิ่น|ของที่ระลึก|souvenir
+我看看。|Wǒ kànkan.|หว่อ ค่านคาน|ขอดูก่อน|let me look
+我只是看看|wǒ zhǐshì kànkan|หวอ จื่อซื่อ ค่านคาน|แค่ดูเฉย ๆ|just looking
+可以试一下吗|kěyǐ shì yíxià ma|เขออี่ ซื่อ อี๋เซี่ย มะ|ลองได้ไหม|can I try
+有大一号的吗？|Yǒu dà yí hào de ma?|โหย่ว ต้า อี๋เฮ่า เตอ มะ|มีไซซ์ใหญ่กว่านี้ไหม|bigger size
+小一号|xiǎo yí hào|เสี่ยว อี๋เฮ่า|เล็กลงหนึ่งไซซ์|smaller size
+有别的颜色吗|yǒu bié de yánsè ma|โหย่ว เปี๋ยเตอ เหยียนเซ่อ มะ|มีสีอื่นไหม|other colors
+不用了|bú yòng le|ปู๋ย่งเลอ|ไม่ต้อง ไม่เป็นไร|no need no thanks
+能退税吗|néng tuìshuì ma|เหนิง ทุ่ยซุ่ย มะ|ขอคืนภาษีได้ไหม|tax refund
+不要袋子，谢谢。|Bú yào dàizi, xièxie.|ปู๋เย่า ไต้จึ เซี่ยเซีย|ไม่รับถุง ขอบคุณ|no bag thanks
+袋子|dàizi|ไต้จึ|ถุง|bag
+暖宝宝|nuǎnbǎobao|หนวนเป่าเปา|แผ่นให้ความร้อน|heat pack hand warmer
+润唇膏|rùnchúngāo|รุ่นฉุนเกา|ลิปบาล์ม|lip balm
+手套|shǒutào|โส่วเท่า|ถุงมือ|gloves
+围巾|wéijīn|เหวยจิน|ผ้าพันคอ|scarf
+帽子|màozi|เม่าจึ|หมวก|hat
+雨伞|yǔsǎn|ยวี๋ส่าน|ร่ม|umbrella
+充电线|chōngdiànxiàn|ชงเตี้ยนเซี่ยน|สายชาร์จ|charging cable
+SIM卡|SIM kǎ|ซิมข่า|ซิมการ์ด|sim card
+`],
+["สถานที่ · ตั๋ว",`
+门票|ménpiào|เหมินเพี่ยว|บัตรเข้าชม|entrance ticket
+售票处|shòupiàochù|โซ่วเพี่ยวชู่|ที่ขายตั๋ว|ticket office
+预约|yùyuē|ยวี่เยว|จองล่วงหน้า|reservation book
+我们已经在网上预约了。|Wǒmen yǐjīng zài wǎngshàng yùyuē le.|หว่อเมิน อี่จิง ไจ้ หวั่งซ่าง ยวี่เยว เลอ|เราจองออนไลน์ไว้แล้ว|we booked online
+二维码|èrwéimǎ|เอ้อร์เหวยหม่า|QR code|qr code
+护照|hùzhào|ฮู่เจ้า|พาสปอร์ต|passport
+排队在哪里|páiduì zài nǎlǐ|ไผตุ้ย ไจ้หนาหลี่|ต่อคิวตรงไหน|where is the queue
+入口在哪里？|Rùkǒu zài nǎlǐ?|รู่โข่ว ไจ้หนาหลี่|ทางเข้าอยู่ไหน|entrance where
+出口在哪里？|Chūkǒu zài nǎlǐ?|ชูโข่ว ไจ้หนาหลี่|ทางออกอยู่ไหน|exit where
+存包处在哪里？|Cúnbāochù zài nǎlǐ?|ฉุนเปาชู่ ไจ้หนาหลี่|ที่ฝากกระเป๋าอยู่ไหน|left luggage locker
+讲解|jiǎngjiě|เจี๋ยงเจี่ย|ไกด์บรรยาย|guide audio guide
+可以拍照吗？|Kěyǐ pāizhào ma?|เขออี่ ไพเจ้า มะ|ถ่ายรูปได้ไหม|can I take photos
+请帮我们拍张照片。|Qǐng bāng wǒmen pāi zhāng zhàopiàn.|ฉิ่ง ปัง หว่อเมิน ไพ จาง เจ้าเพี่ยน|ช่วยถ่ายรูปให้เราหน่อย|take a photo of us
+故宫|Gùgōng|กู้กง|พระราชวังต้องห้าม|forbidden city palace museum
+天安门广场|Tiān'ānmén Guǎngchǎng|เทียนอานเหมิน กว๋างฉ่าง|จัตุรัสเทียนอันเหมิน|tiananmen square
+景山公园|Jǐngshān Gōngyuán|จิ่งซาน กงหยวน|สวนจิ่งซาน|jingshan park
+颐和园|Yíhéyuán|อี๋เหอหยวน|พระราชวังฤดูร้อน|summer palace
+天坛|Tiāntán|เทียนถาน|หอฟ้าเทียนถาน|temple of heaven
+雍和宫|Yōnghégōng|ยงเหอกง|วัดลามะ|lama temple
+什刹海|Shíchàhǎi|สือช่าไห่|ทะเลสาบสือช่าไห่ / โฮ่วไห่|shichahai houhai
+南锣鼓巷|Nánluógǔxiàng|หนานหลัวกู่เซี่ยง|หูท่งหนานหลัวกู่เซี่ยง|nanluoguxiang hutong
+前门大街|Qiánmén Dàjiē|เฉียนเหมิน ต้าเจีย|ถนนเฉียนเหมิน|qianmen street
+王府井|Wángfǔjǐng|หวังฝูจิ่ง|ย่านหวังฝูจิ่ง|wangfujing
+西单|Xīdān|ซีตาน|ย่านซีตาน|xidan
+天津之眼|Tiānjīn zhī Yǎn|เทียนจิน จือ เหยี่ยน|ชิงช้า Tianjin Eye|tianjin eye ferris wheel
+古文化街|Gǔ Wénhuà Jiē|กู่ เหวินฮว่า เจีย|ถนนวัฒนธรรมโบราณ (เทียนจิน)|ancient culture street tianjin
+天后宫|Tiānhòugōng|เทียนโฮ่วกง|วัดเทียนโฮ่ว (เจ้าแม่ทับทิม)|tianhou temple mazu
+五大道|Wǔ Dà Dào|อู่ ต้า เต้า|ย่านห้าถนนใหญ่ (เทียนจิน)|five great avenues tianjin
+意式风情区|Yìshì Fēngqíng Qū|อี้ซื่อ เฟิงฉิง ชวี|ย่านอิตาเลียน (เทียนจิน)|italian style town tianjin
+`],
+["ป้ายที่ควรอ่านออก",`
+入口|rùkǒu|รู่โข่ว|ทางเข้า|entrance sign
+出口|chūkǒu|ชูโข่ว|ทางออก|exit sign
+洗手间在哪里？|Xǐshǒujiān zài nǎlǐ?|สีโส่วเจียน ไจ้หนาหลี่|ห้องน้ำอยู่ที่ไหน|where is the toilet restroom bathroom
+洗手间|xǐshǒujiān|สีโส่วเจียน|ห้องน้ำ|toilet restroom
+厕所|cèsuǒ|เช่อสั่ว|ห้องน้ำ|toilet wc
+男|nán|หนาน|ชาย|men male
+女|nǚ|หนวี่|หญิง|women female
+推|tuī|ทุย|ผลัก|push
+拉|lā|ลา|ดึง|pull
+电梯|diàntī|เตี้ยนที|ลิฟต์|elevator lift
+扶梯|fútī|ฝูที|บันไดเลื่อน|escalator
+楼梯|lóutī|โหลวที|บันได|stairs
+安全出口|ānquán chūkǒu|อานเฉวียน ชูโข่ว|ทางออกฉุกเฉิน|emergency exit
+禁止吸烟|jìnzhǐ xīyān|จิ้นจื่อ ซียาน|ห้ามสูบบุหรี่|no smoking
+禁止拍照|jìnzhǐ pāizhào|จิ้นจื่อ ไพเจ้า|ห้ามถ่ายรูป|no photos
+请勿触摸|qǐng wù chùmō|ฉิ่ง อู้ ชู่โม|ห้ามจับ|do not touch
+小心地滑|xiǎoxīn dì huá|เสี่ยวซิน ตี้ หัว|ระวังพื้นลื่น|caution slippery
+营业中|yíngyè zhōng|อิ๋งเย่ จง|เปิดอยู่|open now
+暂停营业|zàntíng yíngyè|จ้านถิง อิ๋งเย่|ปิดชั่วคราว|temporarily closed
+维修中|wéixiū zhōng|เหวยซิว จง|กำลังซ่อม|under repair
+售完|shòuwán|โซ่วหวาน|ขายหมด|sold out
+免费|miǎnfèi|เหมี่ยนเฟ่ย|ฟรี|free
+停车场|tíngchēchǎng|ถิงเชอฉ่าง|ที่จอดรถ|parking
+`],
+["อากาศ · ร่างกาย",`
+冷|lěng|เหลิ่ง|หนาว|cold
+很冷|hěn lěng|เหิน เหลิ่ง|หนาวมาก|very cold
+热|rè|เร่อ|ร้อน|hot
+零下|língxià|หลิงเซี่ย|ติดลบ|below zero
+今天几度|jīntiān jǐ dù|จินเทียน จี่ตู้|วันนี้กี่องศา|temperature today
+下雪|xià xuě|เซี่ย เสวี่ย|หิมะตก|snow snowing
+下雨|xià yǔ|เซี่ย หยวี่|ฝนตก|rain raining
+风很大|fēng hěn dà|เฟิง เหิ่น ต้า|ลมแรง|windy
+我很累|wǒ hěn lèi|หวอ เหิ่น เล่ย|ฉันเหนื่อยมาก|I'm tired
+我饿了|wǒ è le|หว่อ เอ้อเลอ|ฉันหิว|I'm hungry
+我渴了|wǒ kě le|หวอ เข่อเลอ|ฉันกระหายน้ำ|I'm thirsty
+休息一下|xiūxi yíxià|ซิวซี อี๋เซี่ย|พักสักครู่|take a rest break
+`],
+["สุขภาพ · ฉุกเฉิน",`
+救命|jiùmìng|จิ้วมิ่ง|ช่วยด้วย|help emergency
+报警|bàojǐng|เป้าจิ่ง|แจ้งตำรวจ|call the police
+警察|jǐngchá|จิ่งฉา|ตำรวจ|police
+医院|yīyuàn|อีย่วน|โรงพยาบาล|hospital
+药店|yàodiàn|เย่าเตี้ยน|ร้านขายยา|pharmacy drugstore
+最近的药店在哪里？|Zuìjìn de yàodiàn zài nǎlǐ?|จุ้ยจิ้นเตอ เย่าเตี้ยน ไจ้หนาหลี่|ร้านขายยาที่ใกล้ที่สุดอยู่ไหน|nearest pharmacy
+我不舒服，请帮帮我。|Wǒ bù shūfu, qǐng bāngbang wǒ.|หว่อ ปู้ซูฟู ฉิ่ง ปังปัง หว่อ|ฉันไม่สบาย ช่วยด้วย|I feel sick please help
+我需要看医生|wǒ xūyào kàn yīshēng|หว่อ ซวีเย่า ค่าน อีเซิง|ฉันต้องไปหาหมอ|I need a doctor
+我头疼|wǒ tóuténg|หว่อ โถวเถิง|ฉันปวดหัว|headache
+我肚子疼|wǒ dùzi téng|หว่อ ตู้จึ เถิง|ฉันปวดท้อง|stomachache
+我发烧了|wǒ fāshāo le|หว่อ ฟาเซา เลอ|ฉันมีไข้|fever
+感冒药|gǎnmào yào|ก่านเม่า เย่า|ยาแก้หวัด|cold medicine
+我的手机丢了|wǒ de shǒujī diū le|หว่อเตอ โส่วจี ติวเลอ|มือถือหาย|lost my phone
+我的护照丢了|wǒ de hùzhào diū le|หว่อเตอ ฮู่เจ้า ติวเลอ|พาสปอร์ตหาย|lost my passport
+泰国大使馆|Tàiguó dàshǐguǎn|ไท่กั๋ว ต้าสือก่วน|สถานทูตไทย|thai embassy
+请帮我打电话|qǐng bāng wǒ dǎ diànhuà|ฉิ่ง ปัง หวอ ต่า เตี้ยนฮว่า|ช่วยโทรให้หน่อย|please call for me
+手机没电了|shǒujī méi diàn le|โส่วจี เหมย เตี้ยนเลอ|มือถือแบตหมด|phone battery dead
+可以借个充电器吗|kěyǐ jiè ge chōngdiànqì ma|เขออี่ เจี้ยเก้อ ชงเตี้ยนชี่ มะ|ขอยืมที่ชาร์จได้ไหม|borrow charger
+有Wi-Fi吗|yǒu Wi-Fi ma|โหย่ว ไวไฟ มะ|มี Wi-Fi ไหม|is there wifi
+`]
+];
+
+/* ---------- data ---------- */
+const WORDS=[];const seen=new Set();
+GROUPS.forEach(([g,txt],gi)=>txt.trim().split("\n").forEach(line=>{const [zh,py,rd,th,en=""]=line.split("|").map(s=>s.trim());const k=zh.replace(/[，。？！、…\s]/g,"");if(!zh||seen.has(k))return;seen.add(k);WORDS.push({id:k,g:gi,zh,py,rd,th,en})}));
+const fold=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[่-์]/g,"").replace(/[\s'’·,，。？?！!、…()（）\/\-]/g,"");
+WORDS.forEach(w=>{w.hay=fold([w.zh,w.py,w.rd,w.th,w.en,GROUPS[w.g][0]].join(" "))});
+
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("bj26w:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("bj26w:"+k,JSON.stringify(v))}catch(e){}}};
+const stars=new Set(store.get("stars",[]));
+let cat=store.get("cat","all");if(cat!=="all"&&cat!=="star"&&!GROUPS[+cat])cat="all";
+const $=id=>document.getElementById(id);
+const q=$("q"),list=$("list"),chips=$("chips"),count=$("count"),empty=$("empty"),clear=$("clear");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- chips ---------- */
+function renderChips(){
+ const n=i=>WORDS.filter(w=>w.g===i).length;
+ chips.innerHTML=`<button type="button" data-cat="all" aria-pressed="${cat==="all"}">ทั้งหมด<small>${WORDS.length}</small></button><button type="button" data-cat="star" aria-pressed="${cat==="star"}">★ ที่บันทึก<small>${stars.size}</small></button>`+GROUPS.map(([g],i)=>`<button type="button" data-cat="${i}" aria-pressed="${cat===String(i)}">${esc(g)}<small>${n(i)}</small></button>`).join("");
+}
+
+/* ---------- list ---------- */
+function mark(text,raw){ /* highlight a plain substring match in Thai meaning / reading */
+ const t=esc(text);if(!raw)return t;const i=text.toLowerCase().indexOf(raw.toLowerCase());if(i<0)return t;
+ return esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+raw.length))+"</mark>"+esc(text.slice(i+raw.length));
+}
+const card=(w,raw,showCat)=>`<div class="w"><button class="show" type="button" data-id="${esc(w.id)}">${showCat?`<span class="cat">${esc(GROUPS[w.g][0])}</span>`:""}<span class="zh" lang="zh-Hans">${esc(w.zh)}</span><span class="rd">${mark(w.rd,raw)}</span><span class="py">${esc(w.py)}</span><span class="th">${mark(w.th,raw)}</span></button><button class="star" type="button" data-star="${esc(w.id)}" aria-pressed="${stars.has(w.id)}" aria-label="${stars.has(w.id)?"เอาออกจากที่บันทึก":"บันทึกคำนี้"}">${stars.has(w.id)?"★":"☆"}</button></div>`;
+function render(){
+ const raw=q.value.trim(),f=fold(raw);clear.hidden=!raw;
+ let rows=WORDS.filter(w=>(cat==="all"||(cat==="star"?stars.has(w.id):w.g===+cat))&&(!f||w.hay.includes(f)));
+ if(f){ /* exact Chinese / reading matches first, then keep book order */
+  const score=w=>(fold(w.zh)===f||fold(w.th)===f||fold(w.rd)===f)?0:(fold(w.th).startsWith(f)||fold(w.rd).startsWith(f)||fold(w.zh).startsWith(f)||fold(w.py).startsWith(f))?1:2;
+  rows=rows.map((w,i)=>[score(w),i,w]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  list.innerHTML=rows.length?`<section class="grp"><div class="grid">${rows.map(w=>card(w,raw,true)).join("")}</div></section>`:"";
+ }else{
+  const by=new Map();rows.forEach(w=>{if(!by.has(w.g))by.set(w.g,[]);by.get(w.g).push(w)});
+  list.innerHTML=[...by].map(([g,ws])=>`<section class="grp"><h2>${esc(GROUPS[g][0])}<small>${ws.length}</small></h2><div class="grid">${ws.map(w=>card(w,"",false)).join("")}</div></section>`).join("");
+ }
+ empty.hidden=rows.length>0;
+ if(!rows.length&&cat==="star"&&!f){empty.innerHTML="<b>ยังไม่มีคำที่บันทึก</b>กด ☆ ที่มุมการ์ดเพื่อเก็บคำที่ใช้บ่อยไว้ตรงนี้"}
+ else empty.innerHTML="<b>ไม่พบคำนี้</b>ลองพิมพ์ให้สั้นลง ไม่ต้องใส่วรรณยุกต์ก็ได้ หรือลองพิมพ์เป็น pinyin / อังกฤษ"+(cat!=="all"?' · <a href="#" data-cat="all">ค้นในทุกหมวด</a>':"");
+ count.textContent=f?`พบ ${rows.length} คำ`+(cat!=="all"?" ในหมวดนี้":""):`${rows.length} คำ`;
+}
+
+/* ---------- events ---------- */
+let qt;q.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(render,60)});
+q.addEventListener("keydown",e=>{if(e.key==="Escape"){q.value="";render()}});
+clear.onclick=()=>{q.value="";render();q.focus()};
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==q&&$("ov").hidden){e.preventDefault();q.focus()}});
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-cat]");if(c){e.preventDefault();cat=c.dataset.cat;store.set("cat",cat);renderChips();render();scrollTo({top:Math.min(scrollY,document.querySelector(".bar").offsetTop)});return}
+ const s=e.target.closest("[data-star]");if(s){const id=s.dataset.star;stars.has(id)?stars.delete(id):stars.add(id);store.set("stars",[...stars]);say(stars.has(id)?"บันทึกแล้ว":"เอาออกแล้ว");renderChips();render();return}
+ const b=e.target.closest(".show");if(b){const w=WORDS.find(x=>x.id===b.dataset.id);if(w)showBig(w)}
+});
+
+/* ---------- overlay / copy ---------- */
+const ov=$("ov"),toast=$("toast");let tt,lastFocus=null;
+const say=m=>{toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),1600)};
+function showBig(w){lastFocus=document.activeElement;$("ovZh").textContent=w.zh;$("ovRd").textContent=w.rd;$("ovPy").textContent=w.py;$("ovTh").textContent=w.th;ov.hidden=false;$("ovClose").focus()}
+function hideBig(){ov.hidden=true;if(lastFocus)lastFocus.focus()}
+$("ovClose").onclick=hideBig;
+ov.addEventListener("click",e=>{if(e.target===ov)hideBig()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)hideBig()});
+$("ovCopy").onclick=()=>{const t=$("ovZh").textContent;try{navigator.clipboard.writeText(t).then(()=>say("คัดลอกแล้ว"),()=>sel())}catch(e){sel()}};
+function sel(){const r=document.createRange();r.selectNodeContents($("ovZh"));const s=getSelection();s.removeAllRanges();s.addRange(r);say("เลือกข้อความแล้ว กดคัดลอกเองได้")}
+$("toTop").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
+
+renderChips();render();
+</script>
+</body></html>
