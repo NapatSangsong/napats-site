@@ -210,7 +210,11 @@ details.det[open] summary::after{content:"–"}
 .phr button:focus-visible{outline:2px solid var(--lav-ink)}
 .phr .zh{font-size:18px}
 .phr .py{font:400 11.5px var(--f-mono);color:var(--muted)}
+.phr .rd{font:600 14px/1.4 var(--f-body);color:var(--rose-ink)}
 .phr .th{font-size:13px}
+.phr-tip{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.ov .rd{margin:16px 0 0;font:600 clamp(18px,4.5vw,26px)/1.4 var(--f-body);color:var(--rose-ink)}
+.ov .rd+p{margin-top:6px}
 .glist{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:13.5px}
 .glist b{font-weight:600}
 
@@ -330,7 +334,7 @@ details.det[open] summary::after{content:"–"}
 </main>
 
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="แสดงข้อความภาษาจีน">
-  <div><div class="zh" id="ovZh" lang="zh-Hans"></div><p id="ovTh"></p>
+  <div><div class="zh" id="ovZh" lang="zh-Hans"></div><p class="rd" id="ovRd" hidden></p><p id="ovTh"></p>
   <div class="row"><button class="btn" type="button" id="ovCopy">คัดลอก</button><button class="btn ghost" type="button" id="ovClose">ปิด</button></div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -422,79 +426,79 @@ const CAL = [
 
 const PHR = [
  ["DiDi · แท็กซี่",[
-  ["你好，我要去这里。", "Nǐ hǎo, wǒ yào qù zhèlǐ.", "สวัสดี ฉันจะไปที่นี่"],
-  ["你在哪里？", "Nǐ zài nǎlǐ?", "คุณอยู่ตรงไหน (ถามคนขับ)"],
-  ["我在这里等你。", "Wǒ zài zhèlǐ děng nǐ.", "ฉันรออยู่ตรงนี้"],
-  ["请在这里停车。", "Qǐng zài zhèlǐ tíngchē.", "จอดตรงนี้"],
-  ["请打开后备箱。", "Qǐng dǎkāi hòubèixiāng.", "ช่วยเปิดท้ายรถหน่อย"],
-  ["我们有两个大行李。", "Wǒmen yǒu liǎng ge dà xíngli.", "เรามีกระเป๋าใหญ่ 2 ใบ"],
-  ["请开一下暖气。", "Qǐng kāi yíxià nuǎnqì.", "ช่วยเปิดฮีตเตอร์หน่อย"],
-  ["请开慢一点。", "Qǐng kāi màn yìdiǎn.", "ขับช้าลงหน่อย"]]],
+  ["你好，我要去这里。", "Nǐ hǎo, wǒ yào qù zhèlǐ.", "สวัสดี ฉันจะไปที่นี่", "หนีห่าว หว่อเย่าชวี่เจ้อหลี่"],
+  ["你在哪里？", "Nǐ zài nǎlǐ?", "คุณอยู่ตรงไหน (ถามคนขับ)", "หนี่ไจ้หนาหลี่"],
+  ["我在这里等你。", "Wǒ zài zhèlǐ děng nǐ.", "ฉันรออยู่ตรงนี้", "หว่อไจ้เจ้อหลี่ เติ๋งหนี่"],
+  ["请在这里停车。", "Qǐng zài zhèlǐ tíngchē.", "จอดตรงนี้", "ฉิ่งไจ้เจ้อหลี่ ถิงเชอ"],
+  ["请打开后备箱。", "Qǐng dǎkāi hòubèixiāng.", "ช่วยเปิดท้ายรถหน่อย", "ฉิ่ง ต่าไค โฮ่วเป้ยเซียง"],
+  ["我们有两个大行李。", "Wǒmen yǒu liǎng ge dà xíngli.", "เรามีกระเป๋าใหญ่ 2 ใบ", "หว่อเมิน โหยว เหลี่ยงเกอ ต้า สิงลี่"],
+  ["请开一下暖气。", "Qǐng kāi yíxià nuǎnqì.", "ช่วยเปิดฮีตเตอร์หน่อย", "ฉิ่งไค อี๋เซี่ย หน่วนชี่"],
+  ["请开慢一点。", "Qǐng kāi màn yìdiǎn.", "ขับช้าลงหน่อย", "ฉิ่งไค ม่าน อี้เตี่ยน"]]],
  ["รถไฟ · สถานี",[
-  ["进站口在哪里？", "Jìnzhànkǒu zài nǎlǐ?", "ทางเข้าสถานีอยู่ไหน"],
-  ["出站口在哪里？", "Chūzhànkǒu zài nǎlǐ?", "ทางออกสถานีอยู่ไหน"],
-  ["这是我的护照。", "Zhè shì wǒ de hùzhào.", "นี่พาสปอร์ตของฉัน"],
-  ["几号检票口？", "Jǐ hào jiǎnpiàokǒu?", "ประตูตรวจตั๋วเบอร์อะไร"],
-  ["这趟车去天津站吗？", "Zhè tàng chē qù Tiānjīn Zhàn ma?", "ขบวนนี้ไปสถานีเทียนจินไหม"],
-  ["我的座位在哪里？", "Wǒ de zuòwèi zài nǎlǐ?", "ที่นั่งของฉันอยู่ไหน"],
-  ["网约车在哪里坐？", "Wǎngyuēchē zài nǎlǐ zuò?", "ขึ้นรถ DiDi ได้ที่ไหน"]]],
+  ["进站口在哪里？", "Jìnzhànkǒu zài nǎlǐ?", "ทางเข้าสถานีอยู่ไหน", "จิ้นจ้านโข่ว ไจ้หนาหลี่"],
+  ["出站口在哪里？", "Chūzhànkǒu zài nǎlǐ?", "ทางออกสถานีอยู่ไหน", "ชูจ้านโข่ว ไจ้หนาหลี่"],
+  ["这是我的护照。", "Zhè shì wǒ de hùzhào.", "นี่พาสปอร์ตของฉัน", "เจ้อซื่อ หว่อเตอ ฮู่เจ้า"],
+  ["几号检票口？", "Jǐ hào jiǎnpiàokǒu?", "ประตูตรวจตั๋วเบอร์อะไร", "จี่เฮ่า เจี่ยนเพี่ยวโข่ว"],
+  ["这趟车去天津站吗？", "Zhè tàng chē qù Tiānjīn Zhàn ma?", "ขบวนนี้ไปสถานีเทียนจินไหม", "เจ้อทั่งเชอ ชวี่ เทียนจินจ้าน มะ"],
+  ["我的座位在哪里？", "Wǒ de zuòwèi zài nǎlǐ?", "ที่นั่งของฉันอยู่ไหน", "หว่อเตอ จั้วเว่ย ไจ้หนาหลี่"],
+  ["网约车在哪里坐？", "Wǎngyuēchē zài nǎlǐ zuò?", "ขึ้นรถ DiDi ได้ที่ไหน", "หวั่งเยวเชอ ไจ้หนาหลี่ จั้ว"]]],
  ["โรงแรม",[
-  ["我有预订，名字是这个。", "Wǒ yǒu yùdìng, míngzi shì zhège.", "ฉันจองไว้แล้ว ชื่อนี้"],
-  ["可以先寄存行李吗？", "Kěyǐ xiān jìcún xíngli ma?", "ฝากกระเป๋าไว้ก่อนได้ไหม"],
-  ["可以提前入住吗？", "Kěyǐ tíqián rùzhù ma?", "เช็กอินก่อนเวลาได้ไหม"],
-  ["早餐几点？在哪里？", "Zǎocān jǐ diǎn? Zài nǎlǐ?", "อาหารเช้ากี่โมง ที่ไหน"],
-  ["Wi-Fi 密码是多少？", "Wi-Fi mìmǎ shì duōshao?", "รหัส Wi-Fi คืออะไร"],
-  ["房间太冷了。", "Fángjiān tài lěng le.", "ห้องหนาวเกินไป"],
-  ["我要退房。", "Wǒ yào tuìfáng.", "ขอเช็กเอาต์"],
-  ["请帮我叫车去机场。", "Qǐng bāng wǒ jiào chē qù jīchǎng.", "ช่วยเรียกรถไปสนามบินให้หน่อย"]]],
+  ["我有预订，名字是这个。", "Wǒ yǒu yùdìng, míngzi shì zhège.", "ฉันจองไว้แล้ว ชื่อนี้", "หวอโหย่ว ยวี่ติ้ง หมิงจึ ซื่อ เจ้อเกอ"],
+  ["可以先寄存行李吗？", "Kěyǐ xiān jìcún xíngli ma?", "ฝากกระเป๋าไว้ก่อนได้ไหม", "เขออี่ เซียน จี้ฉุน สิงลี่ มะ"],
+  ["可以提前入住吗？", "Kěyǐ tíqián rùzhù ma?", "เช็กอินก่อนเวลาได้ไหม", "เขออี่ ถีเฉียน รู่จู้ มะ"],
+  ["早餐几点？在哪里？", "Zǎocān jǐ diǎn? Zài nǎlǐ?", "อาหารเช้ากี่โมง ที่ไหน", "เจ่าชาน จี๋เตี่ยน? ไจ้หนาหลี่"],
+  ["Wi-Fi 密码是多少？", "Wi-Fi mìmǎ shì duōshao?", "รหัส Wi-Fi คืออะไร", "ไวไฟ มี่หม่า ซื่อ ตัวเซา"],
+  ["房间太冷了。", "Fángjiān tài lěng le.", "ห้องหนาวเกินไป", "ฝางเจียน ไท่ เหลิ่งเลอ"],
+  ["我要退房。", "Wǒ yào tuìfáng.", "ขอเช็กเอาต์", "หว่อเย่า ทุ่ยฝาง"],
+  ["请帮我叫车去机场。", "Qǐng bāng wǒ jiào chē qù jīchǎng.", "ช่วยเรียกรถไปสนามบินให้หน่อย", "ฉิ่ง ปัง หว่อ เจี้ยวเชอ ชวี่ จีฉ่าง"]]],
  ["สถานที่ · ตั๋ว",[
-  ["我们已经在网上预约了。", "Wǒmen yǐjīng zài wǎngshàng yùyuē le.", "เราจองออนไลน์ไว้แล้ว"],
-  ["入口在哪里？", "Rùkǒu zài nǎlǐ?", "ทางเข้าอยู่ไหน"],
-  ["出口在哪里？", "Chūkǒu zài nǎlǐ?", "ทางออกอยู่ไหน"],
-  ["几点关门？", "Jǐ diǎn guānmén?", "ปิดกี่โมง"],
-  ["存包处在哪里？", "Cúnbāochù zài nǎlǐ?", "ที่ฝากกระเป๋าอยู่ไหน"],
-  ["可以拍照吗？", "Kěyǐ pāizhào ma?", "ถ่ายรูปได้ไหม"],
-  ["请帮我们拍张照片。", "Qǐng bāng wǒmen pāi zhāng zhàopiàn.", "ช่วยถ่ายรูปให้เราหน่อย"]]],
+  ["我们已经在网上预约了。", "Wǒmen yǐjīng zài wǎngshàng yùyuē le.", "เราจองออนไลน์ไว้แล้ว", "หว่อเมิน อี่จิง ไจ้ หวั่งซ่าง ยวี่เยว เลอ"],
+  ["入口在哪里？", "Rùkǒu zài nǎlǐ?", "ทางเข้าอยู่ไหน", "รู่โข่ว ไจ้หนาหลี่"],
+  ["出口在哪里？", "Chūkǒu zài nǎlǐ?", "ทางออกอยู่ไหน", "ชูโข่ว ไจ้หนาหลี่"],
+  ["几点关门？", "Jǐ diǎn guānmén?", "ปิดกี่โมง", "จี๋เตี่ยน กวนเหมิน"],
+  ["存包处在哪里？", "Cúnbāochù zài nǎlǐ?", "ที่ฝากกระเป๋าอยู่ไหน", "ฉุนเปาชู่ ไจ้หนาหลี่"],
+  ["可以拍照吗？", "Kěyǐ pāizhào ma?", "ถ่ายรูปได้ไหม", "เขออี่ ไพเจ้า มะ"],
+  ["请帮我们拍张照片。", "Qǐng bāng wǒmen pāi zhāng zhàopiàn.", "ช่วยถ่ายรูปให้เราหน่อย", "ฉิ่ง ปัง หว่อเมิน ไพ จาง เจ้าเพี่ยน"]]],
  ["ร้านอาหาร",[
-  ["两位。", "Liǎng wèi.", "สองที่"],
-  ["有图片菜单吗？", "Yǒu túpiàn càidān ma?", "มีเมนูรูปภาพไหม"],
-  ["推荐什么？", "Tuījiàn shénme?", "แนะนำอะไรดี"],
-  ["我要这个。", "Wǒ yào zhège.", "เอาอันนี้"],
-  ["不要辣。", "Bú yào là.", "ไม่เอาเผ็ด"],
-  ["微辣。", "Wēi là.", "เผ็ดนิดเดียว"],
-  ["不要香菜。", "Bú yào xiāngcài.", "ไม่ใส่ผักชี"],
-  ["烤鸭要半只。", "Kǎoyā yào bàn zhī.", "เป็ดย่างครึ่งตัว"],
-  ["有热水吗？", "Yǒu rè shuǐ ma?", "มีน้ำร้อนไหม"],
-  ["打包。", "Dǎbāo.", "ห่อกลับ"],
-  ["买单。", "Mǎidān.", "เช็กบิล"]]],
+  ["两位。", "Liǎng wèi.", "สองที่", "เหลี่ยง เว่ย"],
+  ["有图片菜单吗？", "Yǒu túpiàn càidān ma?", "มีเมนูรูปภาพไหม", "โหย่ว ถูเพี่ยน ไช่ตาน มะ"],
+  ["推荐什么？", "Tuījiàn shénme?", "แนะนำอะไรดี", "ทุยเจี้ยน เสินเมอ"],
+  ["我要这个。", "Wǒ yào zhège.", "เอาอันนี้", "หว่อเย่า เจ้อเกอ"],
+  ["不要辣。", "Bú yào là.", "ไม่เอาเผ็ด", "ปู๋เย่า ล่า"],
+  ["微辣。", "Wēi là.", "เผ็ดนิดเดียว", "เวย ล่า"],
+  ["不要香菜。", "Bú yào xiāngcài.", "ไม่ใส่ผักชี", "ปู๋เย่า เซียงไช่"],
+  ["烤鸭要半只。", "Kǎoyā yào bàn zhī.", "เป็ดย่างครึ่งตัว", "เข่ายา เย่า ป้านจือ"],
+  ["有热水吗？", "Yǒu rè shuǐ ma?", "มีน้ำร้อนไหม", "โหย่ว เร่อสุ่ย มะ"],
+  ["打包。", "Dǎbāo.", "ห่อกลับ", "ต่าเปา"],
+  ["买单。", "Mǎidān.", "เช็กบิล", "หม่ายตาน"]]],
  ["HEYTEA · คาเฟ่",[
-  ["热的，少糖。", "Rè de, shǎo táng.", "แบบร้อน หวานน้อย"],
-  ["三分糖。", "Sān fēn táng.", "หวาน 30%"],
-  ["少冰。", "Shǎo bīng.", "น้ำแข็งน้อย"],
-  ["去冰。", "Qù bīng.", "ไม่ใส่น้ำแข็ง"],
-  ["大杯。", "Dà bēi.", "แก้วใหญ่"],
-  ["一杯热美式。", "Yì bēi rè měishì.", "อเมริกาโน่ร้อน 1 แก้ว"],
-  ["在这里喝。", "Zài zhèlǐ hē.", "ดื่มที่นี่"],
-  ["带走。", "Dàizǒu.", "กลับบ้าน"]]],
+  ["热的，少糖。", "Rè de, shǎo táng.", "แบบร้อน หวานน้อย", "เร่อเตอ ส่าวถัง"],
+  ["三分糖。", "Sān fēn táng.", "หวาน 30%", "ซาน เฟิน ถัง"],
+  ["少冰。", "Shǎo bīng.", "น้ำแข็งน้อย", "ส่าว ปิง"],
+  ["去冰。", "Qù bīng.", "ไม่ใส่น้ำแข็ง", "ชวี่ ปิง"],
+  ["大杯。", "Dà bēi.", "แก้วใหญ่", "ต้า เปย"],
+  ["一杯热美式。", "Yì bēi rè měishì.", "อเมริกาโน่ร้อน 1 แก้ว", "อี้เปย เร่อ เหม่ยซื่อ"],
+  ["在这里喝。", "Zài zhèlǐ hē.", "ดื่มที่นี่", "ไจ้เจ้อหลี่ เฮอ"],
+  ["带走。", "Dàizǒu.", "กลับบ้าน", "ไต้โจ่ว"]]],
  ["ช็อปปิ้ง · จ่ายเงิน",[
-  ["多少钱？", "Duōshao qián?", "เท่าไหร่"],
-  ["可以用支付宝吗？", "Kěyǐ yòng Zhīfùbǎo ma?", "จ่ายด้วย Alipay ได้ไหม"],
-  ["可以用微信支付吗？", "Kěyǐ yòng Wēixìn Zhīfù ma?", "จ่ายด้วย WeChat Pay ได้ไหม"],
-  ["可以刷卡吗？", "Kěyǐ shuā kǎ ma?", "รูดบัตรได้ไหม"],
-  ["可以便宜一点吗？", "Kěyǐ piányi yìdiǎn ma?", "ลดหน่อยได้ไหม"],
-  ["我看看。", "Wǒ kànkan.", "ขอดูก่อน"],
-  ["有大一号的吗？", "Yǒu dà yí hào de ma?", "มีไซซ์ใหญ่กว่านี้ไหม"],
-  ["不要袋子，谢谢。", "Bú yào dàizi, xièxie.", "ไม่รับถุง ขอบคุณ"]]],
+  ["多少钱？", "Duōshao qián?", "เท่าไหร่", "ตัวเซา เฉียน"],
+  ["可以用支付宝吗？", "Kěyǐ yòng Zhīfùbǎo ma?", "จ่ายด้วย Alipay ได้ไหม", "เขออี่ ย่ง จือฟู่เป่า มะ"],
+  ["可以用微信支付吗？", "Kěyǐ yòng Wēixìn Zhīfù ma?", "จ่ายด้วย WeChat Pay ได้ไหม", "เขออี่ ย่ง เวยซิ่น จือฟู่ มะ"],
+  ["可以刷卡吗？", "Kěyǐ shuā kǎ ma?", "รูดบัตรได้ไหม", "เขออี่ ซัวข่า มะ"],
+  ["可以便宜一点吗？", "Kěyǐ piányi yìdiǎn ma?", "ลดหน่อยได้ไหม", "เขออี่ เผียนอี อี้เตี่ยน มะ"],
+  ["我看看。", "Wǒ kànkan.", "ขอดูก่อน", "หว่อ ค่านคาน"],
+  ["有大一号的吗？", "Yǒu dà yí hào de ma?", "มีไซซ์ใหญ่กว่านี้ไหม", "โหย่ว ต้า อี๋เฮ่า เตอ มะ"],
+  ["不要袋子，谢谢。", "Bú yào dàizi, xièxie.", "ไม่รับถุง ขอบคุณ", "ปู๋เย่า ไต้จึ เซี่ยเซีย"]]],
  ["ทั่วไป · ฉุกเฉิน",[
-  ["谢谢！", "Xièxie!", "ขอบคุณ"],
-  ["不好意思。", "Bù hǎoyìsi.", "ขอโทษ / ขอทางหน่อย"],
-  ["我是泰国人。", "Wǒ shì Tàiguó rén.", "ฉันเป็นคนไทย"],
-  ["我听不懂中文。", "Wǒ tīng bù dǒng Zhōngwén.", "ฉันฟังภาษาจีนไม่เข้าใจ"],
-  ["请写下来。", "Qǐng xiě xiàlai.", "ช่วยเขียนให้ดูหน่อย"],
-  ["洗手间在哪里？", "Xǐshǒujiān zài nǎlǐ?", "ห้องน้ำอยู่ที่ไหน"],
-  ["我迷路了。", "Wǒ mílù le.", "ฉันหลงทาง"],
-  ["最近的药店在哪里？", "Zuìjìn de yàodiàn zài nǎlǐ?", "ร้านขายยาที่ใกล้ที่สุดอยู่ไหน"],
-  ["我不舒服，请帮帮我。", "Wǒ bù shūfu, qǐng bāngbang wǒ.", "ฉันไม่สบาย ช่วยด้วย"]]]
+  ["谢谢！", "Xièxie!", "ขอบคุณ", "เซี่ยเซีย"],
+  ["不好意思。", "Bù hǎoyìsi.", "ขอโทษ / ขอทางหน่อย", "ปู้ห่าวอี้ซือ"],
+  ["我是泰国人。", "Wǒ shì Tàiguó rén.", "ฉันเป็นคนไทย", "หว่อ ซื่อ ไท่กั๋วเหริน"],
+  ["我听不懂中文。", "Wǒ tīng bù dǒng Zhōngwén.", "ฉันฟังภาษาจีนไม่เข้าใจ", "หว่อ ทิง ปู้ต่ง จงเหวิน"],
+  ["请写下来。", "Qǐng xiě xiàlai.", "ช่วยเขียนให้ดูหน่อย", "ฉิง เสี่ย เซี่ยไล"],
+  ["洗手间在哪里？", "Xǐshǒujiān zài nǎlǐ?", "ห้องน้ำอยู่ที่ไหน", "สีโส่วเจียน ไจ้หนาหลี่"],
+  ["我迷路了。", "Wǒ mílù le.", "ฉันหลงทาง", "หว่อ หมีลู่ เลอ"],
+  ["最近的药店在哪里？", "Zuìjìn de yàodiàn zài nǎlǐ?", "ร้านขายยาที่ใกล้ที่สุดอยู่ไหน", "จุ้ยจิ้นเตอ เย่าเตี้ยน ไจ้หนาหลี่"],
+  ["我不舒服，请帮帮我。", "Wǒ bù shūfu, qǐng bāngbang wǒ.", "ฉันไม่สบาย ช่วยด้วย", "หว่อ ปู้ซูฟู ฉิ่ง ปังปัง หว่อ"]]]
 ];
 
 
@@ -542,16 +546,16 @@ document.getElementById("days").innerHTML=DAYS.map(d=>{const dd=+d.date.slice(8)
 </section>`}).join("");
 
 /* phrases */
-const phrBtn=([z,p,t])=>`<button type="button" data-show="${esc(z)}" data-th="${esc(t)}"><span class="zh" lang="zh-Hans">${esc(z)}</span><span class="py">${esc(p)}</span><span class="th">${esc(t)}</span></button>`;
-document.getElementById("phr").innerHTML=`<nav class="phr-nav" aria-label="กลุ่มประโยค">${PHR.map(([g],i)=>`<a href="#phr-${i}">${esc(g)}</a>`).join("")}</nav>`+PHR.map(([g,items],i)=>`<div class="phr-g" id="phr-${i}"><h4>${esc(g)}<small>${items.length}</small></h4><div class="phr-grid">${items.map(phrBtn).join("")}</div></div>`).join("");
+const phrBtn=([z,p,t,r])=>`<button type="button" data-show="${esc(z)}" data-th="${esc(t)}" data-rd="${esc(r||"")}"><span class="zh" lang="zh-Hans">${esc(z)}</span><span class="py">${esc(p)}</span>${r?`<span class="rd">${esc(r)}</span>`:""}<span class="th">${esc(t)}</span></button>`;
+document.getElementById("phr").innerHTML=`<p class="phr-tip">บรรทัดสีชมพูคือคำอ่านภาษาไทย เป็นเสียงโดยประมาณ วรรณยุกต์จีนไม่ตรงกับไทยทุกคำ ถ้าคนฟังไม่เข้าใจ แตะเพื่อแสดงตัวจีนตัวใหญ่ให้อ่านแทน</p><nav class="phr-nav" aria-label="กลุ่มประโยค">${PHR.map(([g],i)=>`<a href="#phr-${i}">${esc(g)}</a>`).join("")}</nav>`+PHR.map(([g,items],i)=>`<div class="phr-g" id="phr-${i}"><h4>${esc(g)}<small>${items.length}</small></h4><div class="phr-grid">${items.map(phrBtn).join("")}</div></div>`).join("");
 
 /* copy / overlay / tea */
 const toast=document.getElementById("toast");let tt;
 const say=m=>{toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),1900)};
 function copy(txt,el,onok){try{navigator.clipboard.writeText(txt).then(onok,()=>fallback(el))}catch(e){fallback(el)}}
 function fallback(el){if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);say("เลือกข้อความแล้ว กดคัดลอกเองได้")}
-const ov=document.getElementById("ov"),ovZh=document.getElementById("ovZh"),ovTh=document.getElementById("ovTh");let lastFocus=null;
-function showBig(z,t){lastFocus=document.activeElement;ovZh.textContent=z;ovTh.textContent=t||"";ov.hidden=false;document.getElementById("ovClose").focus()}
+const ov=document.getElementById("ov"),ovZh=document.getElementById("ovZh"),ovTh=document.getElementById("ovTh"),ovRd=document.getElementById("ovRd");let lastFocus=null;
+function showBig(z,t,r){lastFocus=document.activeElement;ovZh.textContent=z;ovRd.textContent=r||"";ovRd.hidden=!r;ovTh.textContent=t||"";ov.hidden=false;document.getElementById("ovClose").focus()}
 function hideBig(){ov.hidden=true;if(lastFocus)lastFocus.focus()}
 document.getElementById("ovClose").onclick=hideBig;
 document.getElementById("ovCopy").onclick=()=>copy(ovZh.textContent,ovZh,()=>say("คัดลอกแล้ว"));
@@ -560,7 +564,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)hideBig()});
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-copy]");
  if(c){const txt=c.dataset.copy;copy(txt,c.querySelector(".zh"),()=>{c.parentElement.classList.add("done");say(`คัดลอก ${txt} แล้ว · วางใน DiDi ได้เลย`)});return}
- const b=e.target.closest("[data-show]");if(b){showBig(b.dataset.show,b.dataset.th);return}
+ const b=e.target.closest("[data-show]");if(b){showBig(b.dataset.show,b.dataset.th,b.dataset.rd);return}
  const t=e.target.closest("[data-tea]");
  if(t){const n=t.dataset.tea;teas[n]=!teas[n];store.set("tea",teas);t.setAttribute("aria-pressed",!!teas[n]);t.querySelector("span").textContent=teas[n]?"HEYTEA วันนี้แล้ว":"HEYTEA วันนี้";if(teas[n])say(`HEYTEA แก้วที่ ${Object.values(teas).filter(Boolean).length} ของทริป`)}
 });
