@@ -221,6 +221,18 @@ details.det[open] summary::after{content:"–"}
 .words-link small{display:block;font-size:12.5px;color:var(--ink)}
 .words-link i{margin-left:auto;font-style:normal;font-size:20px}
 .words-link:hover{background:#f5d3dc}
+.vault{margin-top:16px;padding:14px 16px;border-radius:var(--r);background:var(--sky);color:var(--sky-ink)}
+.vault-h{display:flex;align-items:center;gap:14px}
+.vault-h .zh{font-size:26px;line-height:1;background:var(--surface);border-radius:10px;padding:8px 9px}
+.vault-h b{display:block;font-size:15px}
+.vault-h small{display:block;font-size:12.5px;color:var(--ink)}
+.vault-f{display:flex;gap:8px;margin-top:12px}
+.vault-f input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.vault-f button{font:inherit;font-weight:600;padding:10px 14px;border:0;border-radius:12px;background:var(--sky-ink);color:#fff;cursor:pointer;white-space:nowrap}
+.vault-f button:disabled{opacity:.6;cursor:wait}
+.vault-msg{margin-top:8px;font-size:13px}
+.vault-msg:empty{display:none}
+.vault-msg a{color:inherit;font-weight:600}
 .glist{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:13.5px}
 .glist b{font-weight:600}
 
@@ -293,6 +305,14 @@ details.det[open] summary::after{content:"–"}
           <tr><td>รวมโดยประมาณ</td><td>≈ CNY 235</td></tr>
         </tbody></table></div>
     </div>
+    <div class="vault" id="arrival">
+      <div class="vault-h"><span class="zh" aria-hidden="true">入</span><span><b>Arrival Card · ใบตอบรับ ตม. จีน <span class="ok">ส่งแล้ว</span></b><small>Entry Declaration Receipt ทั้ง 2 คน · ส่ง 4 ธ.ค. · เข้า PEK 6 ธ.ค. · มี QR ให้ ตม. สแกน · ไฟล์เข้ารหัสไว้ ต้องใส่รหัสก่อนดาวน์โหลด</small></span></div>
+      <form class="vault-f" id="arrForm" autocomplete="off">
+        <input id="arrPw" type="password" inputmode="numeric" placeholder="รหัสผ่าน" aria-label="รหัสผ่านสำหรับดาวน์โหลด Arrival Card" required>
+        <button type="submit" id="arrBtn">ดาวน์โหลด PDF</button>
+      </form>
+      <div class="vault-msg" id="arrMsg" role="status" aria-live="polite"></div>
+    </div>
   </section>
 
 
@@ -364,7 +384,7 @@ const DAYS = [
   tickets:["Tianjin Eye อ.–อา. 09:30–22:00 · วันจันทร์เปิดเฉพาะรอบค่ำ 18:00–22:00 · วันนี้จึงเป็นวันเดียวที่ดูตะวันตกบนชิงช้าได้","บัตรรอบกลางวันราว CNY 80 ต่อคน (บางแหล่งว่า 70) · จองเป็นช่วงเวลาใน WeChat 天津之眼 หรือ Trip.com · รอบกลางวันจองได้ 09:30–17:30 · เย็นวันอาทิตย์คนแน่น ให้จองช่วง 16:00–16:30","Tianhou Temple ราว 09:00–16:30 · บัตรราว CNY 10 · 古文化街 เดินฟรี ร้านส่วนใหญ่ปิดราว 17:30","รถไฟ: ตั๋วผูกกับ Passport เลือก 天津站 ไม่ใช่ 天津西站 หรือ 天津南站"],
   planB:["เพลียมาก ให้ตัด 古文化街 แล้วนอนต่อ ราว 15:40 ค่อย DiDi ตรงไป 天津之眼 ให้ทันรอบที่จอง","ฟ้าหม่นหรือมีหมอกควัน ยังขึ้นได้แต่อาจไม่เห็นดวงอาทิตย์ · ลมแรงชิงช้าอาจหยุดชั่วคราว ให้ดูตะวันตกจากริมน้ำแทน","เลื่อนไปพรุ่งนี้ไม่ได้ เพราะวันจันทร์ Tianjin Eye เปิด 18:00 แต่ต้องขึ้นรถไฟ 17:00"],
   bring:["Passport (ใช้ทั้งรถไฟและ Tianjin Eye)","ใบจองรถรับส่ง Trip.com · หมายเลขการจอง 1688903665640865 · PIN 9169","เสื้อกันหนาวตัวหนา ตอนเช้ามืดและริมแม่น้ำตอนเย็นหนาวที่สุด","Power bank · ถ่ายรูปตอนเย็นแบตหมดเร็ว"],
-  det:[["PEK Arrival","ผ่าน Immigration → รับกระเป๋า → ออกทางออกขาเข้า (Arrival exit) T3 · ไม่ต้องไปจุดรับ DiDi เพราะคนขับรอที่ทางออก"],["รถรับส่ง Trip.com","ยืนยันแล้ว · หมายเลขการจอง 1688903665640865 (รับที่สนามบิน) · PIN 9169 · ฿1,097.75 · ผู้โดยสาร NAPAT/SANGSONG ผู้ใหญ่ 2 คน · อีเมลจอง thaiguitar@gmail.com · เที่ยวบิน TG674 · รับ 06:15 · คนขับ lizhulong +86-18311099610 (พูดจีนกลาง) · ถือป้าย 京APG1919 (ทะเบียนรถ) · L60 สีขาว · รถขนาดกลาง รับผู้ใหญ่ได้ 4 คน สัมภาระไม่เกิน 2 ชิ้น · ข้อมูลคนขับอาจเปลี่ยน ให้ดูหน้ารายละเอียดการจองในแอปอีกครั้งก่อนลงเครื่อง · ถ้าออกช้า แชตหาคนขับในแอป Trip.com (มีแปลอัตโนมัติ) · Trip.com transfer 4008283066 · ยกเลิกฟรีก่อน 04:15 วันที่ 6"],["Beijing South","ปลายทางรถรับส่ง: 北京南站 · ให้ส่ง Departure Level (出发层) · เข้าทาง 进站口 → แสดง Passport → 安检 → 候车大厅 → ตรวจจอหา 检票口"],["ถึง Tianjin","ตามป้าย 出站口 ออกจาก paid area แล้วเปิด DiDi ดู pickup pin ตรวจทะเบียนรถก่อนขึ้น"],["โรงแรม","Crystal Orange Hotel Tianjin Binjiang Road Pedestrian Street (桔子水晶) จอง 5–7 ธ.ค. ยืนยันแล้ว · แจ้งล่วงหน้าว่ามาถึงเช้าวันที่ 6 ขอเก็บห้องไว้และไม่ mark no-show สำหรับคืนที่ 5 · โรงแรมอยู่บนถนนคนเดิน รถอาจส่งได้แค่ถนนใกล้สุดแล้วเดินเข้า · ชื่อจีนเต็มให้เทียบกับที่อยู่ภาษาจีนในใบจอง Trip.com"],["古文化街 · 天后宫","DiDi destination: 古文化街 · เดินจากฝั่งใต้ (宫南大街) ขึ้นเหนือ ผ่าน Tianhou Temple (天后宫) กลางถนน ออกปลายเหนือ (宫北大街) ซึ่งอยู่ใกล้แม่น้ำ"],["ไป Tianjin Eye","ชิงช้าตั้งอยู่บนสะพาน 永乐桥 ข้ามแม่น้ำ Haihe · จากปลายเหนือ 古文化街 เดินเลียบแม่น้ำราว 15 นาที · ทางขึ้นอยู่บนสะพาน ตามป้าย 天津之眼"],["ตะวันตก","ดวงอาทิตย์ตกทางตะวันตกเฉียงใต้ แสงสวยราว 16:15–17:10 · ช่วงที่ห้องโดยสารขึ้นสูงจะเห็นเมืองทั้งสองฝั่งแม่น้ำ · ชิงช้าเปิดไฟราว 18:30"]],
+  det:[["PEK Arrival","Arrival Card ส่งออนไลน์แล้วทั้ง 2 คน (ใบตอบรับมี QR ดาวน์โหลดได้ในหัวข้อ The route) · ผ่าน Immigration →รับกระเป๋า → ออกทางออกขาเข้า (Arrival exit) T3 · ไม่ต้องไปจุดรับ DiDi เพราะคนขับรอที่ทางออก"],["รถรับส่ง Trip.com","ยืนยันแล้ว · หมายเลขการจอง 1688903665640865 (รับที่สนามบิน) · PIN 9169 · ฿1,097.75 · ผู้โดยสาร NAPAT/SANGSONG ผู้ใหญ่ 2 คน · อีเมลจอง thaiguitar@gmail.com · เที่ยวบิน TG674 · รับ 06:15 · คนขับ lizhulong +86-18311099610 (พูดจีนกลาง) · ถือป้าย 京APG1919 (ทะเบียนรถ) · L60 สีขาว · รถขนาดกลาง รับผู้ใหญ่ได้ 4 คน สัมภาระไม่เกิน 2 ชิ้น · ข้อมูลคนขับอาจเปลี่ยน ให้ดูหน้ารายละเอียดการจองในแอปอีกครั้งก่อนลงเครื่อง · ถ้าออกช้า แชตหาคนขับในแอป Trip.com (มีแปลอัตโนมัติ) · Trip.com transfer 4008283066 · ยกเลิกฟรีก่อน 04:15 วันที่ 6"],["Beijing South","ปลายทางรถรับส่ง: 北京南站 · ให้ส่ง Departure Level (出发层) · เข้าทาง 进站口 → แสดง Passport → 安检 → 候车大厅 → ตรวจจอหา 检票口"],["ถึง Tianjin","ตามป้าย 出站口 ออกจาก paid area แล้วเปิด DiDi ดู pickup pin ตรวจทะเบียนรถก่อนขึ้น"],["โรงแรม","Crystal Orange Hotel Tianjin Binjiang Road Pedestrian Street (桔子水晶) จอง 5–7 ธ.ค. ยืนยันแล้ว · แจ้งล่วงหน้าว่ามาถึงเช้าวันที่ 6 ขอเก็บห้องไว้และไม่ mark no-show สำหรับคืนที่ 5 · โรงแรมอยู่บนถนนคนเดิน รถอาจส่งได้แค่ถนนใกล้สุดแล้วเดินเข้า · ชื่อจีนเต็มให้เทียบกับที่อยู่ภาษาจีนในใบจอง Trip.com"],["古文化街 · 天后宫","DiDi destination: 古文化街 · เดินจากฝั่งใต้ (宫南大街) ขึ้นเหนือ ผ่าน Tianhou Temple (天后宫) กลางถนน ออกปลายเหนือ (宫北大街) ซึ่งอยู่ใกล้แม่น้ำ"],["ไป Tianjin Eye","ชิงช้าตั้งอยู่บนสะพาน 永乐桥 ข้ามแม่น้ำ Haihe · จากปลายเหนือ 古文化街 เดินเลียบแม่น้ำราว 15 นาที · ทางขึ้นอยู่บนสะพาน ตามป้าย 天津之眼"],["ตะวันตก","ดวงอาทิตย์ตกทางตะวันตกเฉียงใต้ แสงสวยราว 16:15–17:10 · ช่วงที่ห้องโดยสารขึ้นสูงจะเห็นเมืองทั้งสองฝั่งแม่น้ำ · ชิงช้าเปิดไฟราว 18:30"]],
   didi:[["北京南站","Beijing South Station"],["天津站","Tianjin Station"],["桔子水晶酒店 滨江道步行街","Crystal Orange Hotel"],["古文化街","Ancient Culture Street"],["天津之眼","Tianjin Eye"]]},
  {n:2,date:"2026-12-07",tz:"Asia/Shanghai",th:"จันทร์ 7 ธันวาคม",zhd:"周一",title:"Tianjin Downtown → Beijing",zh:"天津 → 北京",tag:"City walk",sleep:"JianGuo Hidden",sun:"16:45",wx:["5° / −6°","เมฆมาก"],tea:1,
   focus:"เช้าเดิน Five Great Avenues ย่านบ้านเก่ายุคเขตเช่า แวะโบสถ์และ Binjiang Road บ่าย Italian Style Town ริมแม่น้ำ แล้วถึงสถานีก่อนรถไฟ 45–60 นาที",
@@ -426,7 +446,7 @@ const CAL = [
    ["lama","ซื้อบัตร Lama Temple สำหรับ 10 ธ.ค. (ไม่บังคับ)","WeChat 雍和宫游客信众服务 ล่วงหน้าได้ 7 วัน หรือซื้อหน้างานก็ได้"],
    ["parks","ซื้อบัตร Summer Palace และ Temple of Heaven ออนไลน์","สะดวกกว่าต่อคิวหน้างาน"]]},
  {d:"2026-12-04",when:"4 ธ.ค.",sub:"1 วันก่อนบิน",items:[
-   ["arr","กรอก Online Arrival Card","แอป NIA 12367 หรือ mini program ใน WeChat/Alipay · หรือกรอกที่ ตม. ตอนถึงก็ได้"],
+   ["arr","กรอก Online Arrival Card · ส่งแล้วทั้ง 2 คน","ส่ง 4 ธ.ค. ผ่าน NIA 12367 · ใบตอบรับ PDF ดาวน์โหลดได้ที่การ์ด Arrival Card ในหัวข้อ The route"],
    ["hotel","แจ้ง Crystal Orange ว่ามาถึงเช้า 6 ธ.ค.","ขอเก็บห้องคืนที่ 5 ไว้ ไม่ mark no-show · ส่งข้อความผ่าน Trip.com ได้"],
    ["flight","ตรวจเวลา TG674 / TG615 และเช็กอินออนไลน์",""],
    ["dl","ดาวน์โหลดแผนที่และภาษาจีนแบบออฟไลน์",""]]}
@@ -575,6 +595,24 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-show]");if(b){showBig(b.dataset.show,b.dataset.th,b.dataset.rd);return}
  const t=e.target.closest("[data-tea]");
  if(t){const n=t.dataset.tea;teas[n]=!teas[n];store.set("tea",teas);t.setAttribute("aria-pressed",!!teas[n]);t.querySelector("span").textContent=teas[n]?"HEYTEA วันนี้แล้ว":"HEYTEA วันนี้";if(teas[n])say(`HEYTEA แก้วที่ ${Object.values(teas).filter(Boolean).length} ของทริป`)}
+});
+
+/* arrival card: AES-256-GCM, key = PBKDF2-SHA256(password, 600k); file = salt(16) | iv(12) | ciphertext */
+document.getElementById("arrForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const pw=document.getElementById("arrPw").value,m=document.getElementById("arrMsg"),btn=document.getElementById("arrBtn");
+ m.textContent="กำลังถอดรหัส…";btn.disabled=true;
+ try{
+  const r=await fetch("arrival-card.bin",{cache:"no-store"});if(!r.ok)throw new Error("fetch");
+  const buf=new Uint8Array(await r.arrayBuffer());
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:buf.slice(0,16),iterations:600000},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pdf=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(16,28)},key,buf.slice(28));
+  const url=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));
+  const a=document.createElement("a");a.href=url;a.download="china-arrival-card-receipt.pdf";document.body.appendChild(a);a.click();a.remove();
+  m.innerHTML=`ดาวน์โหลดแล้ว · <a href="${url}" target="_blank" rel="noopener">เปิดดู PDF</a>`;say("ดาวน์โหลด Arrival Card แล้ว");
+ }catch(err){m.textContent=err&&err.name==="OperationError"?"รหัสผ่านไม่ถูกต้อง":"โหลดไฟล์ไม่ได้ ลองใหม่อีกครั้ง"}
+ finally{btn.disabled=false}
 });
 
 /* rail highlight */
