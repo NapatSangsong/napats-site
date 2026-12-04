@@ -249,12 +249,41 @@ details.det[open] summary::after{content:"–"}
 .glist b{font-weight:600}
 
 /* overlay */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(248,246,251,.97);display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));text-align:center}
+.ov{position:fixed;inset:0;z-index:70;background:rgba(248,246,251,.97);display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));text-align:center}
 .ov .zh{font-size:clamp(40px,12vw,96px);line-height:1.2;color:var(--ink);word-break:break-all}
 .ov p{margin:14px 0 0;color:var(--muted)}
 .ov .row{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 .btn{font:600 14px var(--f-body);border:0;border-radius:99px;padding:11px 18px;cursor:pointer;background:var(--rose-ink);color:var(--surface)}
 .btn.ghost{background:var(--sunk);color:var(--ink)}
+
+/* walking maps: buttons in each day + popup */
+.maps{margin-top:20px}
+.map-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mapbtn{display:flex;align-items:center;gap:10px;font:inherit;color:var(--ink);text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;max-width:100%}
+.mapbtn svg{width:20px;height:20px;flex:none;color:var(--lav-ink)}
+.mapbtn b{display:block;font-size:13.5px;font-weight:600}
+.mapbtn small{display:block;font-size:11.5px;color:var(--muted)}
+.mapbtn:hover{border-color:var(--lav-ink)}
+.mov{position:fixed;inset:0;z-index:60;background:rgba(61,57,80,.42);display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+.mov-card{background:var(--surface);border-radius:18px;width:min(820px,100%);max-height:100%;overflow:auto;box-shadow:0 18px 50px rgba(61,57,80,.25)}
+.mov-head{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 10px;position:sticky;top:0;background:var(--surface);z-index:1}
+.mov-head h3{margin:0;font-size:17px;line-height:1.3}
+.mov-head small{display:block;font-size:12.5px;color:var(--muted)}
+.mov-head .btn{margin-left:auto;flex:none;padding:8px 14px;font-size:13px}
+.mov-img{display:block;padding:0 10px}
+.mov-img img{display:block;width:100%;height:auto;border-radius:12px;background:var(--sunk);aspect-ratio:var(--ar,1.6)}
+.mov-tip{margin:6px 16px 0;font-size:11.5px;color:var(--muted)}
+.mov-how{display:grid;gap:10px;padding:12px 16px 16px}
+.mov-how>div{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px}
+.mov-how .h-didi{background:var(--sky)}
+.mov-how .h-metro{background:var(--lav)}
+.mov-how i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;font-size:14px}
+.mov-how .h-didi i{background:var(--sky-ink)}
+.mov-how .h-metro i{background:var(--lav-ink)}
+.mov-how b{display:block;font-size:14px}
+.mov-how p{margin:2px 0 0;font-size:13px;color:var(--ink)}
+.mov-how .st{font-size:15px}
+.mov-how .cp{display:inline-flex;margin-top:8px}
 
 .foot{padding-block:56px 40px;text-align:center;color:var(--muted)}
 .foot .seal-s{display:inline-block;font:700 18px/1 var(--f-zh);color:#fffafa;background:var(--seal);padding:8px 9px;border-radius:8px;margin-bottom:14px}
@@ -384,6 +413,14 @@ details.det[open] summary::after{content:"–"}
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="แสดงข้อความภาษาจีน">
   <div><div class="zh" id="ovZh" lang="zh-Hans"></div><p class="rd" id="ovRd" hidden></p><p id="ovTh"></p>
   <div class="row"><button class="btn" type="button" id="ovCopy">คัดลอก</button><button class="btn ghost" type="button" id="ovClose">ปิด</button></div></div>
+</div>
+<div class="mov" id="mov" hidden role="dialog" aria-modal="true" aria-labelledby="movT">
+  <div class="mov-card">
+    <div class="mov-head"><div><h3 id="movT"></h3><small id="movS"></small></div><button class="btn ghost" type="button" id="movClose">ปิด</button></div>
+    <a class="mov-img" id="movA" href="#" target="_blank" rel="noopener"><img id="movImg" alt=""></a>
+    <p class="mov-tip">แตะแผนที่เพื่อเปิดเต็มจอแล้วซูมได้ · เส้นทึบสีฟ้า = เดินจากจุดลง DiDi · เส้นจุดสีม่วง = เดินจากทางออกรถไฟใต้ดิน</p>
+    <div class="mov-how" id="movHow"></div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -563,8 +600,11 @@ const PHR = [
 const store={get(k,d){try{const v=localStorage.getItem("bjtj26f:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("bjtj26f:"+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rich=s=>esc(s).replace(/[㐀-鿿]+(?:[ ·][㐀-鿿]+)*/g,m=>`<span class="zh" lang="zh-Hans">${m}</span>`);
+/* walking maps (maps/<id>.svg, drawn from OpenStreetMap): which ones each day shows */
+const DAYMAPS={1:["co","gwj","eye"],2:["my","xk","ys","jg"],3:["jg","nlg"],4:["ypg","xd"],5:["yhg","tt","qm"]};
+const MAPS={"co":{"title":"Crystal Orange Hotel","zh":"桔子水晶酒店","sub":"长春道98号 · ติด 劝业场","kind":"hotel","station":"和平路","stationEn":"Heping Lu","stationTh":"เหอผิงลู่","lines":["3","4"],"exit":"","metroM":330,"metroMin":4,"drop":"长春道 × 辽宁路","dropM":50,"dropMin":1,"didi":"桔子水晶酒店 滨江道步行街","ar":1.271,"metroNote":""},"gwj":{"title":"Ancient Culture Street ปากทางใต้","zh":"古文化街 南口","sub":"เริ่มเดินจากฝั่งใต้ ผ่าน 天后宫","kind":"sight","station":"东南角","stationEn":"Dongnanjiao","stationTh":"ตงหนานเจี่ยว","lines":["2","4"],"exit":"","metroM":1020,"metroMin":14,"drop":"","dropM":110,"dropMin":2,"didi":"古文化街","ar":0.937,"metroNote":"ไกลเกิน 1 กม. แนะนำ DiDi"},"eye":{"title":"Tianjin Eye","zh":"天津之眼","sub":"ทางขึ้นอยู่บนสะพาน 永乐桥","kind":"sight","station":"天泰路","stationEn":"Tiantai Lu","stationTh":"เทียนไท่ลู่","lines":["6"],"exit":"","metroM":2010,"metroMin":27,"drop":"永乐桥","dropM":0,"dropMin":1,"didi":"天津之眼","ar":0.937,"metroNote":"ไกลเกิน 1 กม. แนะนำ DiDi"},"my":{"title":"Minyuan Square · Five Great Avenues","zh":"民园广场","sub":"จุดเริ่มเดิน 五大道","kind":"sight","station":"营口道","stationEn":"Yingkou Dao","stationTh":"อิ๋งโข่วเต้า","lines":["1","3"],"exit":"C3","metroM":930,"metroMin":12,"drop":"重庆道","dropM":70,"dropMin":1,"didi":"民园广场","ar":0.937,"metroNote":""},"xk":{"title":"St. Joseph Cathedral","zh":"西开教堂","sub":"ปลายใต้ของ 滨江道","kind":"sight","station":"营口道","stationEn":"Yingkou Dao","stationTh":"อิ๋งโข่วเต้า","lines":["1","3"],"exit":"B1","metroM":340,"metroMin":5,"drop":"西宁道","dropM":70,"dropMin":1,"didi":"西开教堂","ar":1.271,"metroNote":""},"ys":{"title":"Italian Style Town","zh":"意式风情区 · 马可波罗广场","sub":"Marco Polo Square","kind":"sight","station":"建国道意风区","stationEn":"Jianguodao Italian Style Area","stationTh":"เจี้ยนกั๋วเต้า อี้เฟิงชวี","lines":["2"],"exit":"B","metroM":480,"metroMin":6,"drop":"","dropM":10,"dropMin":1,"didi":"意式风情区","ar":0.937,"metroNote":""},"jg":{"title":"JianGuo Hidden Hotel","zh":"建国璞隐酒店","sub":"金鱼胡同19号 · ใกล้ 王府井","kind":"hotel","station":"金鱼胡同","stationEn":"Jinyu Hutong","stationTh":"จินอวี๋หูท่ง","lines":["8"],"exit":"A","metroM":250,"metroMin":3,"drop":"金鱼胡同","dropM":40,"dropMin":1,"didi":"建国璞隐酒店 王府井","ar":1.271,"metroNote":""},"nlg":{"title":"Nanluoguxiang ปากซอยใต้","zh":"南锣鼓巷 南口","sub":"ฝั่ง 地安门东大街","kind":"sight","station":"南锣鼓巷","stationEn":"Nanluoguxiang","stationTh":"หนานหลัวกู่เซี่ยง","lines":["6","8"],"exit":"E","metroM":20,"metroMin":1,"drop":"地安门东大街","dropM":0,"dropMin":1,"didi":"南锣鼓巷","ar":1.271,"metroNote":""},"ypg":{"title":"Summer Palace East Gate","zh":"颐和园 东宫门","sub":"ทางเข้าหลัก ใกล้ 仁寿殿","kind":"sight","station":"西苑","stationEn":"Xiyuan","stationTh":"ซีเยวี่ยน","lines":["4","16"],"exit":"","metroM":830,"metroMin":11,"drop":"","dropM":10,"dropMin":1,"didi":"颐和园东宫门","ar":1.374,"metroNote":""},"xd":{"title":"Xidan Joy City","zh":"西单大悦城","sub":"ห้างฝั่งตะวันตกของ 西单北大街","kind":"sight","station":"西单","stationEn":"Xidan","stationTh":"ซีตาน","lines":["1","4"],"exit":"F1","metroM":330,"metroMin":4,"drop":"西单北大街","dropM":170,"dropMin":2,"didi":"西单大悦城","ar":0.961,"metroNote":""},"yhg":{"title":"Lama Temple ทางเข้าใต้","zh":"雍和宫","sub":"ประตูใต้ · ช่องขายตั๋ว","kind":"sight","station":"雍和宫","stationEn":"Yonghegong (Lama Temple)","stationTh":"หยงเหอกง","lines":["2","5"],"exit":"F","metroM":290,"metroMin":4,"drop":"雍和宫大街","dropM":10,"dropMin":1,"didi":"雍和宫","ar":1.012,"metroNote":""},"tt":{"title":"Temple of Heaven East Gate","zh":"天坛 东门","sub":"เข้าทางนี้แล้วไป 祈年殿","kind":"sight","station":"天坛东门","stationEn":"Tiantan Dongmen","stationTh":"เทียนถานตงเหมิน","lines":["5"],"exit":"B","metroM":190,"metroMin":3,"drop":"天坛东路","dropM":80,"dropMin":1,"didi":"天坛东门","ar":1.271,"metroNote":""},"qm":{"title":"Qianmen Street ปากถนนเหนือ","zh":"前门大街","sub":"ซุ้มประตู 正阳桥牌楼","kind":"sight","station":"前门","stationEn":"Qianmen","stationTh":"เฉียนเหมิน","lines":["2","8"],"exit":"I","metroM":90,"metroMin":1,"drop":"前门大街","dropM":20,"dropMin":1,"didi":"前门大街","ar":1.271,"metroNote":""}};
 const MON=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const ico={wx:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 9.6V3a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0z"/><path d="M8 7.5v4"/></svg>',bed:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 12.5v-9M1.5 9.5h13v3M14.5 9.5V8a2 2 0 0 0-2-2H7v3.5"/><circle cx="4.3" cy="7.3" r="1.3"/></svg>',
+const ico={map:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 5l5-2 5 2 5-2v12l-5 2-5-2-5 2z"/><path d="M7.5 3v12M12.5 5v12"/></svg>',wx:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 9.6V3a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0z"/><path d="M8 7.5v4"/></svg>',bed:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 12.5v-9M1.5 9.5h13v3M14.5 9.5V8a2 2 0 0 0-2-2H7v3.5"/><circle cx="4.3" cy="7.3" r="1.3"/></svg>',
  sun:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12.5h14M4 12.5a4 4 0 0 1 8 0M8 3.5v2M3 6l1.2 1.2M13 6l-1.2 1.2"/></svg>',
  cup:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5.5h8l-1 9H5zM3.5 5.5h9M9 5.5l1.5-4"/></svg>',
  big:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>',
@@ -600,6 +640,7 @@ document.getElementById("days").innerHTML=DAYS.map(d=>{const dd=+d.date.slice(8)
   <div class="side">${box("tk","Tickets & hours",d.tickets)}${box("pb","Plan B",d.planB)}${box("br","ต้องพก",d.bring)}</div>
  </div>
  ${d.didi.length?`<div class="didi"><div class="label">DiDi destinations · แตะเพื่อคัดลอก</div><div class="didi-row">${d.didi.map(([z,e])=>`<div class="cp"><button class="go" type="button" data-copy="${esc(z)}"><span class="zh" lang="zh-Hans">${esc(z)}</span><small>${esc(e)}</small></button><button class="big" type="button" data-show="${esc(z)}" data-th="${esc(e)}" aria-label="แสดงตัวใหญ่ ${esc(e)}">${ico.big}</button></div>`).join("")}</div></div>`:""}
+ ${(DAYMAPS[d.n]||[]).length?`<div class="maps"><div class="label">แผนที่เดิน · DiDi หรือรถไฟใต้ดิน · แตะเพื่อเปิด</div><div class="map-row">${DAYMAPS[d.n].map(id=>{const m=MAPS[id];return `<button class="mapbtn" type="button" data-map="${id}">${ico.map}<span><b>${esc(m.title)}</b><small><span class="zh">${esc(m.zh)}</span> · M ${esc(m.stationEn)} เดิน ${m.metroMin} นาที</small></span></button>`}).join("")}</div></div>`:""}
  <details class="det"><summary>Route &amp; practical details</summary><div class="det-body">${d.det.map(([h,p])=>`<div><h4>${rich(h)}</h4><p>${rich(p)}</p></div>`).join("")}</div></details>
 </section>`}).join("");
 
@@ -619,7 +660,20 @@ document.getElementById("ovClose").onclick=hideBig;
 document.getElementById("ovCopy").onclick=()=>copy(ovZh.textContent,ovZh,()=>say("คัดลอกแล้ว"));
 ov.addEventListener("click",e=>{if(e.target===ov)hideBig()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)hideBig()});
+const mov=document.getElementById("mov");let movFocus=null;
+function openMap(id){const m=MAPS[id];if(!m)return;movFocus=document.activeElement;
+ const src=`maps/${id}.svg`;document.getElementById("movT").innerHTML=`${esc(m.title)} <span class="zh">${esc(m.zh)}</span>`;document.getElementById("movS").textContent=m.sub;
+ document.getElementById("movA").href=src;const img=document.getElementById("movImg");img.style.setProperty("--ar",m.ar);img.alt=`แผนที่เดินไป ${m.title}`;img.src=src;
+ const lines=m.lines.length?` · สาย ${m.lines.join(" · ")}`:"";
+ document.getElementById("movHow").innerHTML=`<div class="h-didi"><i>D</i><div><b>DiDi · ลงแล้วเดิน ~${m.dropM} ม. (${m.dropMin} นาที)</b><p>${m.drop?`จุดลงใกล้สุด: <span class="zh">${esc(m.drop)}</span> · `:""}ให้ยึดหมุดในแอปตอนเรียกรถ</p><div class="cp"><button class="go" type="button" data-copy="${esc(m.didi)}"><span class="zh" lang="zh-Hans">${esc(m.didi)}</span><small>แตะเพื่อคัดลอกไปวางใน DiDi</small></button><button class="big" type="button" data-show="${esc(m.didi)}" data-th="${esc(m.title)}" aria-label="แสดงตัวใหญ่">${ico.big}</button></div></div></div>
+ <div class="h-metro"><i>M</i><div><b class="st"><span class="zh">${esc(m.station)}站</span> ${esc(m.stationEn)}${m.stationTh?` · ${esc(m.stationTh)}`:""}</b><p>รถไฟใต้ดิน${lines}${m.exit?` · ทางออก ${esc(m.exit)}`:""} · เดินจากทางออก ~${m.metroM} ม. (${m.metroMin} นาที)${m.metroNote?` · ${esc(m.metroNote)}`:""}</p></div></div>`;
+ mov.hidden=false;document.getElementById("movClose").focus()}
+function closeMap(){mov.hidden=true;if(movFocus)movFocus.focus()}
+document.getElementById("movClose").onclick=closeMap;
+mov.addEventListener("click",e=>{if(e.target===mov)closeMap()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!mov.hidden&&ov.hidden)closeMap()},true);/* capture: runs before the big-text overlay's handler, so one Esc closes only the top layer */
 document.addEventListener("click",e=>{
+ const mp=e.target.closest("[data-map]");if(mp){openMap(mp.dataset.map);return}
  const c=e.target.closest("[data-copy]");
  if(c){const txt=c.dataset.copy;copy(txt,c.querySelector(".zh"),()=>{c.parentElement.classList.add("done");say(`คัดลอก ${txt} แล้ว · วางใน DiDi ได้เลย`)});return}
  const b=e.target.closest("[data-show]");if(b){showBig(b.dataset.show,b.dataset.th,b.dataset.rd);return}
