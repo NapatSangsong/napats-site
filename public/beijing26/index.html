@@ -122,6 +122,18 @@ section{scroll-margin-top:calc(66px + env(safe-area-inset-top,0px))}
 .checks input:checked::after{content:"";width:9px;height:5px;border:2px solid var(--surface);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .checks input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
 .checks small{display:block;color:var(--muted);font-size:12px}
+.bk{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px 36px}
+.bk a,.sites a.bk-go{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--sky-ink);background:var(--sky);border-radius:999px;padding:5px 10px;text-decoration:none}
+.bk a:hover,.sites a.bk-go:hover{background:#cfe2f4}
+.sites{margin-top:14px}
+.sites ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sites li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sites li:first-child{border-top:0}
+.sites b{font-size:14px}
+.sites small{display:block;color:var(--muted);font-size:12px}
+.sites .go-col{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.sites .wx{font-size:12px;color:var(--muted);text-align:right}
+@media (max-width:520px){.sites li{grid-template-columns:1fr}.sites .go-col{justify-content:flex-start}.sites .wx{text-align:left}}
 @media(max-width:520px){.cal>li{grid-template-columns:1fr;gap:6px}.cal .when{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.cal .when small,.cal .when .soon,.cal .when .past{margin-top:0}}
 
 /* legend */
@@ -320,6 +332,14 @@ details.det[open] summary::after{content:"–"}
     <div class="label">Booking calendar</div>
     <h2 class="h2">ต้องจองอะไร เมื่อไหร่</h2>
     <ul class="cal" id="cal"></ul>
+    <div class="card sites"><h3>เว็บจองทางการ · Booking sites</h3><ul>
+      <li><span><b>Forbidden City 故宫</b><small>อ. 8 ธ.ค. · เปิดขาย 7 วันล่วงหน้า 20:00 เวลาปักกิ่ง · ไม่มีขายหน้างาน</small></span><span class="go-col"><a class="bk-go" href="https://bookingticket.dpm.org.cn/" target="_blank" rel="noopener">bookingticket.dpm.org.cn ↗</a></span></li>
+      <li><span><b>Tian'anmen Square 天安门广场</b><small>8 ธ.ค. · ฟรี · จอง 1–7 วันล่วงหน้า · ไม่มีเว็บ ใช้ WeChat เท่านั้น เลือกอันที่มีตราราชการ</small></span><span class="wx">WeChat mini program<br><span class="zh">天安门广场预约参观</span></span></li>
+      <li><span><b>Summer Palace · Temple of Heaven · Jingshan</b><small>สวนสาธารณะของเทศบาลปักกิ่ง จองได้ที่ 畅游公园 · เว็บเป็นภาษาจีน สลับเป็นอังกฤษได้ · เมนู 景点购票</small></span><span class="go-col"><a class="bk-go" href="https://www.bjgyol.com.cn/" target="_blank" rel="noopener">bjgyol.com.cn ↗</a><a class="bk-go" href="https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/index.html" target="_blank" rel="noopener">วิธีจอง (EN) ↗</a></span></li>
+      <li><span><b>Lama Temple 雍和宫</b><small>10 ธ.ค. · จองได้ 7 วันล่วงหน้า · ไม่มีเว็บ ใช้ WeChat หรือซื้อหน้างานด้วย Passport</small></span><span class="wx">WeChat<br><span class="zh">雍和宫游客信众服务</span></span></li>
+      <li><span><b>Tianjin Eye 天津之眼</b><small>อา. 6 ธ.ค. รอบ 16:00–16:30 · WeChat 天津之眼 หรือ Trip.com</small></span><span class="go-col"><a class="bk-go" href="https://www.trip.com/travel-guide/attraction/tianjin/tianjin-eye-85755/?locale=th-TH" target="_blank" rel="noopener">Trip.com ↗</a></span></li>
+      <li><span><b>รถไฟความเร็วสูง 高铁</b><small>北京南站 ⇄ 天津站 · ตั๋วผูกกับ Passport</small></span><span class="go-col"><a class="bk-go" href="https://www.12306.cn/en/index.html" target="_blank" rel="noopener">12306.cn ↗</a></span></li>
+    </ul></div>
   </section>
 
   <section class="block" id="daysHead" style="padding-bottom:0">
@@ -427,6 +447,16 @@ const DAYS = [
   det:[["Check-out","JianGuo Hidden Hotel (Beijing Tian An Men Wangfujing store) · ตรวจค่าใช้จ่ายเพิ่มเติมแล้วเรียก DiDi"],["ไปสนามบิน","DiDi destination: 北京首都国际机场 T3 · ตรวจสภาพจราจรก่อนออก"],["เช็กอิน","เคาน์เตอร์เปิดราว 3 ชม. ก่อนบิน · ดูจอสนามบินหาเคาน์เตอร์จริง"],["เที่ยวบินกลับ","TG615 ออก PEK 17:05 ถึง BKK 21:20 ตามเวลาท้องถิ่น · บินตามตาราง 5 ชม. 15 นาที"]],
   didi:[["北京首都国际机场 T3","Beijing Capital Airport T3"],["王府井天主堂","Wangfujing Cathedral"]]}
 ];
+
+/* official booking links shown under matching checklist items (key = item id) */
+const BK = {
+ app12306:[["12306","https://www.12306.cn/en/index.html"]],
+ t1:[["12306","https://www.12306.cn/en/index.html"]],
+ t2:[["12306","https://www.12306.cn/en/index.html"]],
+ eye:[["Trip.com · Tianjin Eye","https://www.trip.com/travel-guide/attraction/tianjin/tianjin-eye-85755/?locale=th-TH"]],
+ fc:[["bookingticket.dpm.org.cn","https://bookingticket.dpm.org.cn/"]],
+ parks:[["畅游公园 bjgyol.com.cn","https://www.bjgyol.com.cn/"],["วิธีจอง (EN)","https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/index.html"]]
+};
 
 const CAL = [
  {d:"2026-11-13",when:"ตอนนี้",sub:"ทำได้เลย",items:[
@@ -551,7 +581,7 @@ function todayIn(tz){return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"n
 const tTH=todayIn("Asia/Bangkok");
 document.getElementById("cal").innerHTML=CAL.map((c,i)=>{const days=Math.round((Date.parse(c.d)-Date.parse(tTH))/864e5);
   const badge=i===0?"":(days<0?'<span class="past">ผ่านมาแล้ว</span>':days===0?'<span class="soon">วันนี้</span>':days<=3?`<span class="soon">อีก ${days} วัน</span>`:`<small>อีก ${days} วัน</small>`);
-  return `<li><div class="when">${esc(c.when)}<small>${esc(c.sub)}</small>${badge}</div><ul class="checks">${c.items.map(([k,t,s])=>`<li><label for="c-${k}"><input type="checkbox" id="c-${k}" data-k="${k}" ${done[k]?"checked":""}><span>${rich(t)}${s?`<small>${rich(s)}</small>`:""}</span></label></li>`).join("")}</ul></li>`}).join("");
+  return `<li><div class="when">${esc(c.when)}<small>${esc(c.sub)}</small>${badge}</div><ul class="checks">${c.items.map(([k,t,s])=>`<li><label for="c-${k}"><input type="checkbox" id="c-${k}" data-k="${k}" ${done[k]?"checked":""}><span>${rich(t)}${s?`<small>${rich(s)}</small>`:""}</span></label>${BK[k]?`<div class="bk">${BK[k].map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`:""}</li>`).join("")}</ul></li>`}).join("");
 document.getElementById("cal").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;store.set("checks",done)});
 
 /* days */
